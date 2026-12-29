@@ -51,6 +51,16 @@ function Remove-Data {
 }
 trap { Remove-Data; break }
 
+# Right after a build the virus scanner still reads all the new files, and the first start takes a second longer
+# (measured: 3.5 instead of 2.3 s). A program it has never seen costs 1.5 s once in any case.
+$waiting = [Diagnostics.Stopwatch]::StartNew()
+$calm = 0
+while ($calm -lt 4 -and $waiting.Elapsed.TotalSeconds -lt 90) {
+  $load = (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average
+  $calm = if ($load -lt 25) { $calm + 1 } else { 0 }
+  Start-Sleep -Seconds 1
+}
+
 Add-Type -Namespace Fabula -Name Win -MemberDefinition @'
 public delegate bool EnumProc(System.IntPtr hWnd, System.IntPtr lParam);
 [System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, System.IntPtr lParam);

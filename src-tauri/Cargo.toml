@@ -4,7 +4,7 @@ members = ["../crates/fdk", "../crates/m4b"]
 
 [package]
 name = "m4b-easy-edit"
-version = "1.0.0"
+version = "1.0.1"
 description = "Edit audiobooks in M4B format: audio format, quality, details and chapters"
 authors = ["fabula.vision"]
 edition = "2024"

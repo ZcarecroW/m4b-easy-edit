@@ -4,6 +4,7 @@ use std::path::Path;
 use std::sync::atomic::AtomicBool;
 
 use m4b::convert::{Conversion, measure};
+use m4b::mp4::Codec;
 use m4b::save::{Changes, save};
 use m4b::settings::Settings;
 use m4b::sound::Format;
@@ -93,6 +94,41 @@ fn every_format_says_the_same_at_the_same_moment() {
     }
 }
 
+/// Older programs do not mention the upper half of HE-AAC: their files claim to be AAC-LC with half the sample rate, and
+/// only the decoder finds out.
+#[test]
+fn he_aac_that_says_nothing_is_recognized() {
+    let folder = tempfile::tempdir().unwrap();
+    let original = folder.path().join("book.m4b");
+    make(&original, &Recipe::default()).unwrap();
+    let book = Book::open(&original).unwrap();
+    for (kbits, channels, format) in
+        [(48, 1, Format::HeAac), (64, 2, Format::HeAac), (32, 2, Format::HeAacV2)]
+    {
+        let path = folder.path().join(format!("{kbits}-{channels}.m4b"));
+        let honest = convert(&book, settings(Format::HeAac, kbits, channels), &path);
+        let Codec::Aac(description) = &honest.codec else { panic!("{:?}", honest.codec) };
+        let mut file = std::fs::read(&path).unwrap();
+        let at = file.windows(description.len()).position(|bytes| bytes == description).unwrap();
+        // The first two bytes describe the lower half, everything else is the hint.
+        file[at + 2..at + description.len()].fill(0);
+        let silent = folder.path().join(format!("silent-{kbits}-{channels}.m4b"));
+        std::fs::write(&silent, file).unwrap();
+
+        let silent = Book::open(&silent).unwrap();
+        let (sound, wanted) = (silent.sound.clone().unwrap(), honest.sound.clone().unwrap());
+        assert_eq!((sound.format, sound.sample_rate, sound.channels), (format, 44_100, channels));
+        assert_eq!(sound.length, wanted.length);
+        assert!(alike(&listen(&silent), &listen(&honest)) > 0.999, "{kbits} {channels}");
+        // and once more, into another format
+        let new = convert(
+            &silent,
+            settings(Format::AacLc, 96, channels),
+            &folder.path().join(format!("{kbits}-{channels}-lc.m4b")),
+        );
+        assert!(alike(&listen(&honest), &listen(&new)) > 0.97, "{kbits} {channels}");
+    }
+}
 #[test]
 fn details_chapters_and_cover_can_change_without_touching_the_sound() {
     let folder = tempfile::tempdir().unwrap();

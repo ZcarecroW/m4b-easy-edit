@@ -1,0 +1,27 @@
+name: Something does not work
+description: A book that cannot be opened, a conversion that fails, a wrong display. German is fine, too.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: Menu, "About M4B Easy Edit"
+      placeholder: 1.0.0, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: sound
+    attributes:
+      label: The book's sound
+      description: The line below the title in the app
+      placeholder: AAC-LC, 128 kbit/s, Stereo, 44.1 kHz
+  - type: markdown
+    attributes:
+      value: Please do **not** attach audiobooks that are protected by copyright.

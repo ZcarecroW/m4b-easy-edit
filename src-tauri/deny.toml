@@ -1,0 +1,65 @@
+# cargo-deny 0.22 - security and licence gate (fabula-rust, fabula-quality "Performance and security").
+# Local: cargo deny --manifest-path src-tauri/Cargo.toml check   CI: EmbarkStudios/cargo-deny-action
+
+[graph]
+# Only what ships.
+targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu"]
+all-features = false
+
+[advisories]
+# RustSec: every vulnerability fails; unmaintained crates fail when we depend on them directly.
+unmaintained = "workspace"
+ignore = [
+  # Linux only, issued 2026-12-27: another program on the session bus can cut the app off from D-Bus. The Tauri
+  # plugins (opener, single-instance) still need zbus 5; fixed in zbus 6.9. Remove when they move.
+  { id = "RUSTSEC-2026-0724", reason = "zbus 5 through the Tauri plugins, no fixed version for them yet" },
+]
+
+[licenses]
+# Closed-source default (fabula-stack rule 6). An open-source app may widen this list.
+allow = [
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-1-Clause",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "CC0-1.0",
+  "0BSD",
+  "BSL-1.0",
+  "Unlicense",
+  "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.9
+# The list covers what apps may pull in later; unused entries are fine.
+unused-allowed-license = "allow"
+
+# Fraunhofer's licence: free to use and to pass on with its text and source code, but without a licence for patents
+# (docs/decisions.md). It is accepted for this one crate, the vendored decoder, and for nothing else.
+[[licenses.clarify]]
+crate = "aac"
+expression = "LicenseRef-FDK-AAC"
+license-files = []
+
+[[licenses.exceptions]]
+crate = "aac"
+allow = ["LicenseRef-FDK-AAC"]
+
+[licenses.private]
+# The app crate itself (publish = false, license = "UNLICENSED" for closed source).
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "no-alert": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@tauri-apps/plugin-dialog",
+            "importNames": ["message", "ask", "confirm"],
+            "message": "Native message boxes break the app's design - use useConfirm() / a UModal. open()/save() file pickers are fine."
+          }
+        ]
+      }
+    ]
+  }
+}

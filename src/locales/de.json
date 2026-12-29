@@ -1,0 +1,285 @@
+{
+  "app": {
+    "name": "M4B Easy Edit"
+  },
+  "nav": {
+    "menu": "Menü",
+    "settings": "Einstellungen",
+    "help": "Hilfe im Internet",
+    "about": "Über M4B Easy Edit"
+  },
+  "open": {
+    "button": "Hörbücher öffnen",
+    "dialog": "Hörbücher öffnen",
+    "filter": "Hörbücher",
+    "drop": "Loslassen zum Öffnen",
+    "moreRefused": "Und {n} weitere Dateien ließen sich nicht öffnen."
+  },
+  "empty": {
+    "title": "Zieh ein Hörbuch hierher",
+    "text": "Ändere Format und Qualität des Tons, Titel, Bild und Kapitel. Das Original bleibt dabei erhalten.",
+    "button": "Hörbücher öffnen"
+  },
+  "list": {
+    "title": "Geöffnete Hörbücher",
+    "waiting": "Wartet …",
+    "failed": "Fehlgeschlagen",
+    "saved": "Gespeichert",
+    "edited": "Geändert",
+    "close": "{title} schließen"
+  },
+  "close": {
+    "title": "Änderungen verwerfen?",
+    "text": "Die Änderungen an „{title}“ sind noch nicht gespeichert.",
+    "discard": "Verwerfen"
+  },
+  "quit": {
+    "busyTitle": "Trotzdem beenden?",
+    "busyText": "Es wird gerade ein Hörbuch gespeichert. Beim Beenden bricht das ab. Die Originale bleiben erhalten.",
+    "quit": "Beenden",
+    "unsavedTitle": "Änderungen verwerfen?",
+    "unsavedText": "Ein Hörbuch hat Änderungen, die noch nicht gespeichert sind. | {n} Hörbücher haben Änderungen, die noch nicht gespeichert sind.",
+    "discard": "Verwerfen und beenden"
+  },
+  "header": {
+    "readBy": "gelesen von {name}",
+    "facts": "Daten der Datei",
+    "channels": "{n} Kanäle"
+  },
+  "tabs": {
+    "sound": "Ton",
+    "details": "Angaben",
+    "chapters": "Kapitel ({n})"
+  },
+  "sound": {
+    "mono": "Mono",
+    "stereo": "Stereo"
+  },
+  "format": {
+    "title": "Audioformat",
+    "keep": {
+      "title": "Unverändert lassen",
+      "text": "Der Ton bleibt genau, wie er ist."
+    },
+    "heAac": {
+      "title": "HE-AAC (empfohlen)",
+      "text": "Klein und gut. Spielt auf fast allen Geräten und Programmen."
+    },
+    "aacLc": {
+      "title": "AAC-LC",
+      "text": "Spielt überall, auch auf sehr alten Geräten. Braucht mehr Platz für dieselbe Qualität."
+    },
+    "xheAac": {
+      "title": "xHE-AAC",
+      "text": "Am kleinsten, gemacht für Sprache. Für iPhone und iPad ab iOS 13, Android ab 9, Windows 11 und Mac ab 10.15. VLC und viele andere Player am Computer können es noch nicht."
+    }
+  },
+  "quality": {
+    "title": "Audioqualität",
+    "0": "Klein",
+    "1": "Gut",
+    "2": "Sehr gut",
+    "3": "Beste",
+    "channels": "Kanäle",
+    "channelsHint": "Für gesprochene Bücher reicht Mono: Es klingt gleich gut und braucht weniger Platz.",
+    "exact": "Genau einstellen",
+    "bitrate": "Bitrate",
+    "rate": "Abtastrate",
+    "automatic": "Automatisch ({rate})",
+    "result": "Ergebnis: {format}, {kbits} kbit/s, {channels}, {rate}"
+  },
+  "remark": {
+    "xheStereo": "In Stereo spielen xHE-AAC nur Programme mit dem Decoder des Betriebssystems. Mono können deutlich mehr.",
+    "notSmaller": "Das Original hat {kbits} kbit/s. Die neue Datei wird nicht kleiner, und besser als das Original kann der Ton nicht werden."
+  },
+  "volume": {
+    "label": "Übliche Lautstärke",
+    "hint": "Macht zu leise oder zu laute Bücher so laut wie andere Hörbücher (−18 LUFS).",
+    "measuring": "Messe die Lautstärke des ganzen Buchs … {percent} %",
+    "fine": "Dieses Buch hat {loudness} LUFS und ist damit schon richtig.",
+    "louder": "Dieses Buch hat {loudness} LUFS und wird {gain} dB lauter.",
+    "quieter": "Dieses Buch hat {loudness} LUFS und wird {gain} dB leiser."
+  },
+  "listen": {
+    "title": "Probe hören",
+    "before": "Original",
+    "after": "Neu",
+    "play": "Abspielen",
+    "stop": "Stopp",
+    "preparing": "Bereite vor …",
+    "hint": "Beim Umschalten läuft dieselbe Stelle weiter.",
+    "onlyOriginal": "Wähle oben ein Format, um es mit dem Original zu vergleichen.",
+    "position": "Stelle im Buch"
+  },
+  "details": {
+    "title": "Titel",
+    "author": "Autor",
+    "narrator": "Sprecher",
+    "series": "Serie",
+    "part": "Teil",
+    "year": "Jahr",
+    "genre": "Genre",
+    "publisher": "Verlag",
+    "description": "Beschreibung",
+    "choosePicture": "Bild wählen",
+    "removePicture": "Bild entfernen",
+    "pictureHint": "JPEG, PNG oder WebP. Du kannst es auch ins Fenster ziehen.",
+    "pictures": "Bilder"
+  },
+  "chapters": {
+    "title": "Kapitel",
+    "add": "Kapitel hinzufügen",
+    "number": "Durchnummerieren",
+    "reset": "Zurücksetzen",
+    "none": "Keine Kapitel",
+    "noneText": "Mit Kapiteln springst du im Player direkt an eine Stelle.",
+    "numbered": "Kapitel {n}",
+    "listen": "Anfang von Kapitel {n} hören",
+    "start": "Beginn von Kapitel {n}",
+    "name": "Name von Kapitel {n}",
+    "remove": "Kapitel {n} entfernen",
+    "wrong": "Der Beginn muss eine Zeit wie 1:02:03 vor dem Ende ({end}) sein, und jeder Beginn darf nur einmal vorkommen."
+  },
+  "save": {
+    "where": "Speicherort",
+    "beside": "Als neue Datei",
+    "replace": "Original ersetzen",
+    "save": "Speichern",
+    "convert": "Umwandeln",
+    "as": "Speichern unter …",
+    "discard": "Angaben und Kapitel zurücksetzen",
+    "more": "Weitere Möglichkeiten",
+    "suffix": "bearbeitet",
+    "all": "Alle {n} umwandeln",
+    "allTitle": "{n} Originale ersetzen?",
+    "allText": "Jedes Hörbuch wird mit diesen Einstellungen neu geschrieben. Die Originale kommen in den Papierkorb.",
+    "allOk": "{n} ersetzen",
+    "size": "{before} → etwa {after} ({percent} %)",
+    "changed": "Geändert: {what}. Der Ton bleibt, wie er ist.",
+    "details": "Angaben",
+    "chapters": "Kapitel",
+    "nothing": "Noch nichts geändert.",
+    "measuring": "Messe die Lautstärke …",
+    "converting": "Wandle um …",
+    "writing": "Schreibe …",
+    "rest": "noch {time}",
+    "done": "Gespeichert, {size}",
+    "reveal": "Im Ordner zeigen",
+    "damaged": "Eine Stelle des Originals ist beschädigt und jetzt stumm. | {n} Stellen des Originals sind beschädigt und jetzt stumm.",
+    "notReplacedDamaged": "Das Original wurde deshalb nicht ersetzt.",
+    "notReplaced": "Das Original ließ sich nicht ersetzen ({reason}). Das neue Hörbuch liegt daneben.",
+    "originalKept": "Hier gibt es keinen Papierkorb. Das Original heißt jetzt {path}"
+  },
+  "problem": {
+    "unknown": {
+      "short": "Fremdes Format",
+      "title": "Dieser Ton lässt sich nicht umwandeln",
+      "text": "Das Format {name} kann M4B Easy Edit nicht lesen. Angaben und Kapitel kannst du trotzdem ändern."
+    },
+    "protected": {
+      "short": "Kopiergeschützt",
+      "title": "Dieses Hörbuch ist kopiergeschützt",
+      "text": "Geschützten Ton ({name}) kann M4B Easy Edit weder umwandeln noch abspielen."
+    },
+    "damaged": {
+      "short": "Beschädigt",
+      "title": "Der Ton lässt sich nicht lesen",
+      "text": "Die Datei scheint beschädigt zu sein. Angaben und Kapitel kannst du trotzdem ändern."
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "back": "Zurück zu den Hörbüchern",
+    "appearance": "Darstellung",
+    "colorMode": "Farbmodus",
+    "language": "Sprache",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "zoom": "Zoom",
+    "zoomHint": "Strg + Plus, Minus oder 0",
+    "saving": "Speichern",
+    "saveMode": "Speicherort",
+    "saveModeHint": "Neue Dateien liegen neben dem Original. Ersetzte Originale kommen in den Papierkorb.",
+    "updates": "Updates",
+    "updateAtStart": "Beim Start nach Updates suchen",
+    "updateEvery": "Regelmäßig nach Updates suchen",
+    "updateEveryHint": "Solange die App läuft, auch wenn das Fenster minimiert ist.",
+    "never": "Nie",
+    "everyHours": "Alle {n} Stunden",
+    "daily": "Täglich",
+    "weekly": "Wöchentlich",
+    "updateInstall": "Updates selbst installieren",
+    "updateInstallHint": "Lädt neue Versionen im Hintergrund und installiert sie, wenn du die App schließt. Sonst fragt die App vorher.",
+    "checkUpdates": "Jetzt nach Updates suchen",
+    "meteredTitle": "Update jetzt laden?",
+    "meteredText": "Deine Internetverbindung ist getaktet. Das Update kann Datenvolumen verbrauchen oder Kosten verursachen.",
+    "meteredOk": "Trotzdem laden"
+  },
+  "update": {
+    "title": "Update",
+    "menu": "Nach Updates suchen",
+    "menuFound": "Update auf Version {version}",
+    "checking": "Suche nach Updates …",
+    "current": "Die App ist aktuell",
+    "currentText": "Du hast die neueste Version.",
+    "available": "Version {version} ist da",
+    "ready": "Version {version} ist bereit",
+    "readyText": "Sie wird installiert, wenn du die App schließt.",
+    "downloading": "Lade das Update … {percent} %",
+    "failed": "Das Update hat nicht geklappt",
+    "failedText": "Prüfe die Internetverbindung und versuch es noch einmal.",
+    "news": "Neu in dieser Version",
+    "busy": "Installieren geht, sobald das Hörbuch gespeichert ist.",
+    "show": "Ansehen",
+    "install": "Installieren und neu starten",
+    "again": "Noch einmal",
+    "close": "Schließen"
+  },
+  "about": {
+    "text": "Hörbücher im M4B-Format bearbeiten",
+    "version": "Version {version}",
+    "licence": "Freie Software unter der MIT-Lizenz.",
+    "fraunhofer": "Der Ton wird mit den AAC-Codecs des Fraunhofer-Instituts für Integrierte Schaltungen IIS gelesen und geschrieben (FDK AAC 3.0.0).",
+    "licences": "Lizenzen",
+    "source": "Quelltext"
+  },
+  "textMenu": {
+    "cut": "Ausschneiden",
+    "copy": "Kopieren",
+    "copyValue": "Wert kopieren",
+    "paste": "Einfügen",
+    "selectAll": "Alles auswählen"
+  },
+  "confirm": {
+    "ok": "OK",
+    "cancel": "Abbrechen"
+  },
+  "welcome": {
+    "title": "Willkommen bei {app}",
+    "intro": "Kurz einrichten, dann geht es los.",
+    "later": "Alles lässt sich später in den Einstellungen ändern.",
+    "start": "Los geht’s"
+  },
+  "errors": {
+    "io": "Die Datei ließ sich nicht lesen oder schreiben",
+    "notFound": "Die Datei gibt es nicht mehr",
+    "noAccess": "Kein Zugriff auf die Datei oder den Ordner",
+    "inUse": "Ein anderes Programm benutzt die Datei gerade",
+    "diskFull": "Auf dem Laufwerk ist nicht genug Platz",
+    "tauri": "Interner Fehler der App",
+    "invalidInput": "Das geht so nicht",
+    "notAnAudiobook": "Das ist kein Hörbuch im M4B-Format",
+    "damaged": "Die Datei ist beschädigt",
+    "protected": "Das Hörbuch ist kopiergeschützt",
+    "unknownFormat": "Dieses Audioformat kann die App nicht umwandeln",
+    "picture": "Das Bild lässt sich nicht verwenden",
+    "changed": "Ein anderes Programm hat die Datei inzwischen geändert. Öffne sie noch einmal.",
+    "check": "Die neue Datei hat die Prüfung nicht bestanden und wurde gelöscht. Das Original ist unverändert.",
+    "encoder": "Das Umwandeln hat nicht geklappt",
+    "cancelled": "Abgebrochen",
+    "speaker": "Die Tonausgabe funktioniert nicht",
+    "update": "Das Update hat nicht geklappt",
+    "unknown": "Unbekannter Fehler"
+  }
+}

@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+@import '../../theme/fabula.css';
+@import '../../theme/accent.css';
+@import '../../theme/desktop.css';

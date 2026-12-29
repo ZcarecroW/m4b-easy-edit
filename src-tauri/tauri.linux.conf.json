@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "fileAssociations": [
+      {
+        "ext": ["m4b"],
+        "name": "M4B audiobook",
+        "mimeType": "audio/x-m4b",
+        "role": "Editor"
+      }
+    ]
+  }
+}

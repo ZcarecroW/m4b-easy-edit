@@ -1,0 +1,11 @@
+[env]
+# ts-rs writes the TypeScript bindings here when `cargo test` runs (from the app root or src-tauri).
+TS_RS_EXPORT_DIR = { value = "src/bindings", relative = true }
+
+# Exploit protection of the exe: checked indirect calls (Control Flow Guard) and hardware shadow
+# stacks (CET, x64 only).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "control-flow-guard=yes", "-C", "link-arg=/CETCOMPAT"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "control-flow-guard=yes"]

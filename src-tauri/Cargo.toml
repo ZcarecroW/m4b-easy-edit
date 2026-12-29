@@ -1,0 +1,101 @@
+# One workspace: the app here, the engine without any window in ../crates.
+[workspace]
+members = ["../crates/fdk", "../crates/m4b"]
+
+[package]
+name = "m4b-easy-edit"
+version = "0.1.0"
+description = "Edit audiobooks in M4B format: audio format, quality, details and chapters"
+authors = ["fabula.vision"]
+edition = "2024"
+# = the stack's toolchain. A lower value makes Cargo's MSRV-aware resolver (edition 2024)
+# hold dependencies back to versions that still build with that older Rust.
+rust-version = "1.101"
+license = "MIT"
+publish = false
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (cargo#8519 on Windows).
+name = "m4b_easy_edit_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+# the engine
+m4b = { path = "../crates/m4b" }
+# listening to a passage before converting a whole book
+cpal = "0.18"
+# replaced originals go to the recycle bin
+trash = "5.4"
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-clipboard-manager = "2.5"
+tauri-plugin-dialog = "2.9"
+tauri-plugin-log = "2.10"
+tauri-plugin-opener = "2.7"
+tauri-plugin-os = "2.4"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-store = "2.5"
+tauri-plugin-updater = "2.14"
+tauri-plugin-window-state = "2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+ts-rs = { version = "12", features = ["serde-compat"] }
+# timers and signals of background.rs, system.rs, efficiency.rs
+tokio = { version = "1.55", features = ["macros", "sync", "time"] }
+
+# The versions wry 0.58 and tauri 2.13 use - they add no new crate, only `windows` features.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+  "Networking_Connectivity",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Power",
+  "Win32_System_SystemServices",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", features = ["NSProcessInfo"] }
+
+[features]
+# Tray / background app (src/background.rs, fabula-tauri background-apps.md): tray icon, close to
+# tray, hidden start without an interface. Off by default; an app that keeps working without its
+# window sets `default = ["tray"]`.
+tray = ["tauri/tray-icon"]
+
+[dev-dependencies]
+m4b = { path = "../crates/m4b", features = ["testing"] }
+tempfile = "3.27"
+tauri = { version = "2.13", features = ["test"] }
+
+# Size/speed guideline: https://tauri.app/concept/size/
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+# Not "abort": a damaged audiobook may trip a decoder. The job then fails with a message, the program stays open.
+panic = "unwind"
+strip = true
+# Security over the last percent of speed: a wrong size calculation stops the app instead of going on.
+overflow-checks = true
+# No paths of the build computer (user name) in panic messages.
+trim-paths = "object"
+
+# Audio code without optimization is too slow to try anything out with it.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.dev.package.fdk]
+opt-level = 2
+[profile.dev.package.m4b]
+opt-level = 2

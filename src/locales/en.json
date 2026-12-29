@@ -1,0 +1,285 @@
+{
+  "app": {
+    "name": "M4B Easy Edit"
+  },
+  "nav": {
+    "menu": "Menu",
+    "settings": "Settings",
+    "help": "Help on the web",
+    "about": "About M4B Easy Edit"
+  },
+  "open": {
+    "button": "Open audiobooks",
+    "dialog": "Open audiobooks",
+    "filter": "Audiobooks",
+    "drop": "Drop to open",
+    "moreRefused": "And {n} more files could not be opened."
+  },
+  "empty": {
+    "title": "Drop an audiobook here",
+    "text": "Change the format and quality of the sound, title, cover and chapters. The original is kept.",
+    "button": "Open audiobooks"
+  },
+  "list": {
+    "title": "Open audiobooks",
+    "waiting": "Waiting …",
+    "failed": "Failed",
+    "saved": "Saved",
+    "edited": "Changed",
+    "close": "Close {title}"
+  },
+  "close": {
+    "title": "Discard changes?",
+    "text": "The changes to “{title}” have not been saved yet.",
+    "discard": "Discard"
+  },
+  "quit": {
+    "busyTitle": "Quit anyway?",
+    "busyText": "An audiobook is being saved. Quitting stops that. The originals are kept.",
+    "quit": "Quit",
+    "unsavedTitle": "Discard changes?",
+    "unsavedText": "One audiobook has changes that are not saved yet. | {n} audiobooks have changes that are not saved yet.",
+    "discard": "Discard and quit"
+  },
+  "header": {
+    "readBy": "read by {name}",
+    "facts": "Facts about the file",
+    "channels": "{n} channels"
+  },
+  "tabs": {
+    "sound": "Sound",
+    "details": "Details",
+    "chapters": "Chapters ({n})"
+  },
+  "sound": {
+    "mono": "Mono",
+    "stereo": "Stereo"
+  },
+  "format": {
+    "title": "Audio format",
+    "keep": {
+      "title": "Leave as it is",
+      "text": "The sound stays exactly the same."
+    },
+    "heAac": {
+      "title": "HE-AAC (recommended)",
+      "text": "Small and good. Plays on nearly all devices and in nearly all programs."
+    },
+    "aacLc": {
+      "title": "AAC-LC",
+      "text": "Plays everywhere, even on very old devices. Needs more space for the same quality."
+    },
+    "xheAac": {
+      "title": "xHE-AAC",
+      "text": "The smallest, made for speech. For iPhone and iPad from iOS 13, Android from 9, Windows 11 and Mac from 10.15. VLC and many other players on computers cannot play it yet."
+    }
+  },
+  "quality": {
+    "title": "Audio quality",
+    "0": "Small",
+    "1": "Good",
+    "2": "Very good",
+    "3": "Best",
+    "channels": "Channels",
+    "channelsHint": "Mono is enough for spoken books: it sounds just as good and needs less space.",
+    "exact": "Set exactly",
+    "bitrate": "Bitrate",
+    "rate": "Sample rate",
+    "automatic": "Automatic ({rate})",
+    "result": "Result: {format}, {kbits} kbit/s, {channels}, {rate}"
+  },
+  "remark": {
+    "xheStereo": "In stereo, only programs that use the decoder of the operating system play xHE-AAC. Many more can play it in mono.",
+    "notSmaller": "The original has {kbits} kbit/s. The new file will not be smaller, and the sound cannot get better than the original."
+  },
+  "volume": {
+    "label": "Usual volume",
+    "hint": "Makes books that are too quiet or too loud as loud as other audiobooks (−18 LUFS).",
+    "measuring": "Measuring the loudness of the whole book … {percent} %",
+    "fine": "This book has {loudness} LUFS, which is fine already.",
+    "louder": "This book has {loudness} LUFS and will be {gain} dB louder.",
+    "quieter": "This book has {loudness} LUFS and will be {gain} dB quieter."
+  },
+  "listen": {
+    "title": "Listen and compare",
+    "before": "Original",
+    "after": "New",
+    "play": "Play",
+    "stop": "Stop",
+    "preparing": "Preparing …",
+    "hint": "Switching stays at the same word.",
+    "onlyOriginal": "Choose a format above to compare it with the original.",
+    "position": "Position in the book"
+  },
+  "details": {
+    "title": "Title",
+    "author": "Author",
+    "narrator": "Narrator",
+    "series": "Series",
+    "part": "Part",
+    "year": "Year",
+    "genre": "Genre",
+    "publisher": "Publisher",
+    "description": "Description",
+    "choosePicture": "Choose cover",
+    "removePicture": "Remove cover",
+    "pictureHint": "JPEG, PNG or WebP. You can also drop it on the window.",
+    "pictures": "Pictures"
+  },
+  "chapters": {
+    "title": "Chapters",
+    "add": "Add chapter",
+    "number": "Number them",
+    "reset": "Reset",
+    "none": "No chapters",
+    "noneText": "With chapters you can jump straight to a place in the player.",
+    "numbered": "Chapter {n}",
+    "listen": "Listen to the start of chapter {n}",
+    "start": "Start of chapter {n}",
+    "name": "Name of chapter {n}",
+    "remove": "Remove chapter {n}",
+    "wrong": "A start has to be a time like 1:02:03 before the end ({end}), and every start can be used only once."
+  },
+  "save": {
+    "where": "Where to save",
+    "beside": "As a new file",
+    "replace": "Replace the original",
+    "save": "Save",
+    "convert": "Convert",
+    "as": "Save as …",
+    "discard": "Reset details and chapters",
+    "more": "More options",
+    "suffix": "edited",
+    "all": "Convert all {n}",
+    "allTitle": "Replace {n} originals?",
+    "allText": "Every audiobook is written anew with these settings. The originals go to the recycle bin.",
+    "allOk": "Replace {n}",
+    "size": "{before} → about {after} ({percent} %)",
+    "changed": "Changed: {what}. The sound stays as it is.",
+    "details": "details",
+    "chapters": "chapters",
+    "nothing": "Nothing changed yet.",
+    "measuring": "Measuring the loudness …",
+    "converting": "Converting …",
+    "writing": "Writing …",
+    "rest": "{time} left",
+    "done": "Saved, {size}",
+    "reveal": "Show in folder",
+    "damaged": "One place in the original is damaged and is silent now. | {n} places in the original are damaged and are silent now.",
+    "notReplacedDamaged": "That is why the original was not replaced.",
+    "notReplaced": "The original could not be replaced ({reason}). The new audiobook is next to it.",
+    "originalKept": "There is no recycle bin here. The original is now called {path}"
+  },
+  "problem": {
+    "unknown": {
+      "short": "Other format",
+      "title": "This sound cannot be converted",
+      "text": "M4B Easy Edit cannot read the format {name}. You can still change details and chapters."
+    },
+    "protected": {
+      "short": "Copy-protected",
+      "title": "This audiobook is copy-protected",
+      "text": "M4B Easy Edit can neither convert nor play protected sound ({name})."
+    },
+    "damaged": {
+      "short": "Damaged",
+      "title": "The sound cannot be read",
+      "text": "The file seems to be damaged. You can still change details and chapters."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back to the audiobooks",
+    "appearance": "Appearance",
+    "colorMode": "Color mode",
+    "language": "Language",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "zoom": "Zoom",
+    "zoomHint": "Ctrl + plus, minus or 0",
+    "saving": "Saving",
+    "saveMode": "Where to save",
+    "saveModeHint": "New files are next to the original. Replaced originals go to the recycle bin.",
+    "updates": "Updates",
+    "updateAtStart": "Look for updates at the start",
+    "updateEvery": "Look for updates regularly",
+    "updateEveryHint": "While the app is running, also with a minimized window.",
+    "never": "Never",
+    "everyHours": "Every {n} hours",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "updateInstall": "Install updates by itself",
+    "updateInstallHint": "Loads new versions in the background and installs them when you close the app. Otherwise the app asks first.",
+    "checkUpdates": "Check for updates now",
+    "meteredTitle": "Download the update now?",
+    "meteredText": "Your internet connection is metered. The update can use up data volume or cost money.",
+    "meteredOk": "Download anyway"
+  },
+  "update": {
+    "title": "Update",
+    "menu": "Check for updates",
+    "menuFound": "Update to version {version}",
+    "checking": "Looking for updates …",
+    "current": "The app is up to date",
+    "currentText": "You have the newest version.",
+    "available": "Version {version} is here",
+    "ready": "Version {version} is ready",
+    "readyText": "It will be installed when you close the app.",
+    "downloading": "Loading the update … {percent} %",
+    "failed": "The update did not work",
+    "failedText": "Check the internet connection and try again.",
+    "news": "New in this version",
+    "busy": "It can be installed as soon as the audiobook is saved.",
+    "show": "Show",
+    "install": "Install and restart",
+    "again": "Try again",
+    "close": "Close"
+  },
+  "about": {
+    "text": "Edit audiobooks in M4B format",
+    "version": "Version {version}",
+    "licence": "Free software under the MIT licence.",
+    "fraunhofer": "The sound is read and written with the AAC codecs of the Fraunhofer Institute for Integrated Circuits IIS (FDK AAC 3.0.0).",
+    "licences": "Licences",
+    "source": "Source code"
+  },
+  "textMenu": {
+    "cut": "Cut",
+    "copy": "Copy",
+    "copyValue": "Copy value",
+    "paste": "Paste",
+    "selectAll": "Select all"
+  },
+  "confirm": {
+    "ok": "OK",
+    "cancel": "Cancel"
+  },
+  "welcome": {
+    "title": "Welcome to {app}",
+    "intro": "A quick setup, then you are ready to go.",
+    "later": "You can change everything later in the settings.",
+    "start": "Let’s go"
+  },
+  "errors": {
+    "io": "The file could not be read or written",
+    "notFound": "The file does not exist any more",
+    "noAccess": "No access to the file or folder",
+    "inUse": "Another program is using the file",
+    "diskFull": "There is not enough space on the drive",
+    "tauri": "Internal error of the app",
+    "invalidInput": "That does not work",
+    "notAnAudiobook": "This is not an audiobook in M4B format",
+    "damaged": "The file is damaged",
+    "protected": "The audiobook is copy-protected",
+    "unknownFormat": "The app cannot convert this audio format",
+    "picture": "This picture cannot be used",
+    "changed": "Another program has changed the file in the meantime. Open it again.",
+    "check": "The new file did not pass its check and was deleted. The original is unchanged.",
+    "encoder": "The conversion did not work",
+    "cancelled": "Cancelled",
+    "speaker": "The sound output does not work",
+    "update": "The update did not work",
+    "unknown": "Unknown error"
+  }
+}

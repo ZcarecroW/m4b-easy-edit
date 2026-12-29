@@ -1,0 +1,10 @@
+# The actions are pinned to exact commits; this keeps them current. Packages: the security job runs every week (ci.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

@@ -1,0 +1,253 @@
+/*
+ * Desktop app behaviour shared by every fabula app (not brand-specific).
+ * Brand tokens live in fabula.css.
+ */
+
+:root {
+  /* Scrollbars and native form controls follow the app theme (Nuxt UI only toggles `.dark`). */
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+html {
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--ui-bg);
+  cursor: default;
+  user-select: none;
+  /* German compounds ("Grundstücksverkehrsgenehmigungs…") break instead of overflowing. */
+  overflow-wrap: break-word;
+}
+
+/*
+ * Focus: Nuxt UI's halo is the component colour at 25 % (about 1.5:1 against the background);
+ * WCAG 1.4.11 asks 3:1 for focus indicators. Opaque primary, and thinner for it.
+ * Checkbox, radio, switch and tab get an offset so the ring does not merge with their fill.
+ */
+:focus-visible,
+:focus-visible::before {
+  outline-width: 2px;
+  outline-color: var(--ui-primary);
+}
+
+[role='checkbox']:focus-visible,
+[role='radio']:focus-visible,
+[role='switch']:focus-visible,
+[role='tab']:focus-visible {
+  outline-width: 2px;
+  outline-offset: 2px;
+}
+
+/* Text the user can select: content, inputs, code. */
+input,
+textarea,
+[contenteditable='true'],
+.selectable {
+  user-select: text;
+}
+
+/*
+ * Window effects (Mica on Windows 11, vibrancy/Liquid Glass on macOS) show through transparent areas.
+ * `data-effects` is set in src/lib/platform.ts. What lies behind them is not in the page: theme.e2e.ts
+ * measures it in the window.
+ */
+html[data-effects='on'],
+html[data-effects='on'] body {
+  background: transparent;
+}
+
+/* The shell: what the sidebar lies on. The page stands on it as a sheet with a rounded corner (ui.ts). */
+.fabula-shell {
+  background: var(--fabula-shell);
+}
+
+html[data-effects='on'] .fabula-shell {
+  background: color-mix(in oklab, var(--fabula-shell) var(--fabula-shell-tint), transparent);
+}
+
+/* Strong enough that the sidebar keeps the tone of the app, whatever wallpaper Mica takes its colour from. */
+:root {
+  --fabula-shell-tint: 60%;
+}
+
+:root.dark {
+  --fabula-shell-tint: 80%;
+}
+
+/* A row of the sidebar that is not in UNavigationMenu, with the same three states. */
+.fabula-row {
+  position: relative;
+  outline-offset: -2px;
+  transition: background-color 120ms;
+}
+
+.fabula-row:hover {
+  background: var(--ui-bg-elevated);
+}
+
+.fabula-row[aria-current='page'] {
+  background: var(--fabula-chosen);
+  box-shadow:
+    0 0 0 1px var(--ui-border),
+    var(--fabula-raised-shadow);
+}
+
+.fabula-row[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.625rem;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--fabula-accent);
+}
+
+/*
+ * Scrollbars: a slim bar without arrows that belongs to the page. The standard properties
+ * (`scrollbar-width: thin`) keep the arrows on Windows. macOS has its own, which only show while scrolling.
+ */
+html:not([data-platform='macos']) ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html:not([data-platform='macos']) ::-webkit-scrollbar-track,
+html:not([data-platform='macos']) ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html:not([data-platform='macos']) ::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 4px solid transparent;
+  border-radius: 9999px;
+  background: var(--ui-bg-accented) padding-box;
+}
+
+html:not([data-platform='macos']) ::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+  background-color: var(--fabula-line-strong);
+}
+
+/* Numbers in tables, timecodes, meters line up. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Reduced motion (Windows "Animation effects" off, macOS "Reduce motion"). One iteration: an
+ * infinite animation (spinners, skeleton pulse) would otherwise keep restarting every 0.01 ms and
+ * show a frame-dependent state instead of stopping.
+ * Transitions are switched off, not shortened: `transition-property` is `all` where nothing else is
+ * said, so with any duration a changed size is a transition, and code that sets a size and measures
+ * it at once reads the old one (Mermaid drew its diagrams at a fraction of their size).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Nobody types: the caret stays, but does not blink (useStillCaret.ts). */
+[data-caret='still'] {
+  caret-animation: manual;
+}
+
+/*
+ * Energy saver (Windows energy saver, macOS Low Power Mode, Linux power profile "low-power"):
+ * animations cost power. Set by useSystemState; same effect as reduced motion.
+ */
+html[data-energy='saver'] :is(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+}
+
+/*
+ * Windows contrast themes (CSS forced colors). Nuxt UI draws control borders, focus rings and
+ * the state of checkboxes, radios, switches, tabs and progress bars with box-shadow (Tailwind
+ * `ring-*`) and background colours; forced colors removes box-shadows and flattens backgrounds,
+ * so controls lost their outline and their checked/selected state. Restore both with system
+ * colours, keyed on ARIA/Reka state attributes (stable across Nuxt UI theme changes).
+ */
+@media (forced-colors: active) {
+  html[data-effects='on'],
+  html[data-effects='on'] body,
+  html[data-effects] .fabula-shell {
+    background: Canvas;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: ButtonText !important;
+  }
+
+  /* Boundaries of controls and floating surfaces. */
+  button:not([role='tab'], [role^='menuitem'], [role='option'], [role='treeitem']),
+  input:not([type='hidden']),
+  textarea,
+  select,
+  [role='checkbox'],
+  [role='radio'],
+  [role='switch'],
+  [role='dialog'],
+  [role='alertdialog'],
+  [role='menu'],
+  [role='listbox'],
+  [role='tooltip'],
+  [data-reka-popper-content-wrapper] > * {
+    border: 1px solid ButtonText;
+  }
+
+  /* Selected / checked / current: Highlight fill, like native Windows controls. */
+  [role='radio'][data-state='checked'],
+  [role='switch'][data-state='checked'],
+  [role='tab'][data-state='active'],
+  [aria-current='page'],
+  [data-highlighted],
+  [role='progressbar'] [data-slot='indicator'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  /* Radio dot: Nuxt UI's indicator child fills the button, its ::after is the inner dot. */
+  [role='radio'][data-state='checked'] [data-slot='indicator'] {
+    background: Highlight;
+  }
+
+  [role='radio'][data-state='checked'] [data-slot='indicator']::after {
+    background: Canvas;
+  }
+
+  [role='switch'] [data-slot='thumb'] {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+
+  [role='switch'][data-state='checked'] [data-slot='thumb'] {
+    background: HighlightText;
+  }
+
+  [aria-current='page'] *,
+  [data-highlighted] *,
+  [role='tab'][data-state='active'] * {
+    color: inherit;
+  }
+}

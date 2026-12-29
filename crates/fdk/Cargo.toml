@@ -1,0 +1,17 @@
+[package]
+name = "fdk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+description = "Safe access to Fraunhofer's AAC and xHE-AAC codecs (fdk-aac 3.0.0)"
+license = "MIT"
+publish = false
+workspace = "../../src-tauri"
+
+[dependencies]
+# Fraunhofer's decoder, written in Rust: files from anywhere are read by memory-safe code.
+aac = { path = "../../vendor/fdk-aac/rust" }
+thiserror = "2"
+
+[build-dependencies]
+cc = { version = "1.2", features = ["parallel"] }

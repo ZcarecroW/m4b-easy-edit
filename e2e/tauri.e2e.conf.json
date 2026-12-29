@@ -1,0 +1,11 @@
+{
+  "identifier": "vision.fabula.m4beasyedit.e2e",
+  "app": {
+    "appDirectoriesOverride": "./e2e-data"
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["http://127.0.0.1:9/latest.json"]
+    }
+  }
+}

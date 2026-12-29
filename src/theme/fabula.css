@@ -1,0 +1,133 @@
+/*
+ * The look of every fabula app: levels, states, shadows, fonts, corners. All colours are the app's own and come
+ * from accent.css (`pnpm brand`); the looks of single components are in ui.ts.
+ *
+ * Levels. The higher something lies, the lighter it is, in light and in dark mode:
+ *   shell    the window's ground: Mica or Liquid Glass with a tint (desktop.css), a solid tone elsewhere
+ *   canvas   the page (`bg-default`)
+ *   raised   cards, lists, fields of choice (`level-raised`)
+ *   overlay  menus, dialogs, toasts (`level-overlay`)
+ * A level sets `--ui-bg` for everything inside, so a component fits on every level without knowing it.
+ * States (hover, chosen, tracks) and lines are translucent for the same reason: an opaque grey that is right on
+ * the page is invisible on a card or in a menu.
+ */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme static {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Code', Menlo, monospace;
+
+  /* Tailwind's sizes, as strong as the mode needs them: a shadow for light mode cannot be seen in dark mode. */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / calc(var(--fabula-shade) * 0.5));
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / calc(var(--fabula-shade) * 0.8)), 0 1px 2px -1px rgb(0 0 0 / calc(var(--fabula-shade) * 0.8));
+  --shadow-md: 0 4px 10px -2px rgb(0 0 0 / var(--fabula-shade)), 0 2px 4px -2px rgb(0 0 0 / var(--fabula-shade));
+  --shadow-lg: 0 12px 28px -6px rgb(0 0 0 / calc(var(--fabula-shade) * 1.5)), 0 4px 8px -4px rgb(0 0 0 / var(--fabula-shade));
+  --shadow-xl: 0 24px 48px -12px rgb(0 0 0 / calc(var(--fabula-shade) * 2)), 0 8px 16px -8px rgb(0 0 0 / var(--fabula-shade));
+  --shadow-raised: var(--fabula-raised-shadow);
+}
+
+@theme inline {
+  /* The accent as an area is the app's true colour; `text-primary` is the readable one next to it. */
+  --background-color-primary: var(--fabula-accent);
+  --background-color-warning: var(--fabula-warning);
+  --background-color-error: var(--fabula-danger);
+  --background-color-raised: var(--fabula-raised);
+  --background-color-overlay: var(--fabula-overlay);
+  --background-color-field: var(--fabula-field);
+  --background-color-control: var(--fabula-control);
+}
+
+@utility level-raised {
+  --ui-bg: var(--fabula-raised);
+  background-color: var(--fabula-raised);
+}
+
+@utility level-overlay {
+  --ui-bg: var(--fabula-overlay);
+  background-color: var(--fabula-overlay);
+}
+
+/* A card: raised, framed, with the light or shadow of its mode. */
+@utility surface {
+  @apply level-raised rounded-lg shadow-raised ring ring-default;
+}
+
+/* The title of a section on a page; the page's own title is in its navbar. */
+@utility heading {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  color: var(--ui-text-highlighted);
+}
+
+/* Text on the accent: white, or dark where the accent is light (yellow, orange). On amber always dark, on red
+   always white. */
+.bg-primary {
+  --ui-text-inverted: var(--fabula-on-accent);
+}
+
+.bg-warning {
+  --ui-text-inverted: var(--color-ink-950);
+}
+
+.bg-error {
+  --ui-text-inverted: #fff;
+}
+
+:root {
+  --ui-color-neutral-50: var(--color-ink-50);
+  --ui-color-neutral-100: var(--color-ink-100);
+  --ui-color-neutral-200: var(--color-ink-200);
+  --ui-color-neutral-300: var(--color-ink-300);
+  --ui-color-neutral-400: var(--color-ink-400);
+  --ui-color-neutral-500: var(--color-ink-500);
+  --ui-color-neutral-600: var(--color-ink-600);
+  --ui-color-neutral-700: var(--color-ink-700);
+  --ui-color-neutral-800: var(--color-ink-800);
+  --ui-color-neutral-900: var(--color-ink-900);
+  --ui-color-neutral-950: var(--color-ink-950);
+
+  /* Nuxt UI multiplies it: 8 px for controls (md), 11 px for cards (lg), 16 px for dialogs (xl). */
+  --ui-radius: 0.3333rem;
+  --ui-header-height: 3.5rem;
+
+  /* Filled buttons under the pointer move away from their text, so contrast only grows. */
+  --fabula-accent-hover: color-mix(in oklab, var(--fabula-accent) 88%, var(--fabula-away));
+  --fabula-secondary-hover: color-mix(in oklab, var(--ui-secondary) 88%, var(--fabula-away));
+  --fabula-success-hover: color-mix(in oklab, var(--ui-success) 88%, var(--fabula-away));
+  --fabula-info-hover: color-mix(in oklab, var(--ui-info) 88%, var(--fabula-away));
+  --fabula-warning-hover: color-mix(in oklab, var(--fabula-warning) 88%, #fff);
+  --fabula-error-hover: color-mix(in oklab, var(--fabula-danger) 88%, #000);
+}
+
+:root,
+.light {
+  /* Where text is typed or something is chosen; a button; the chosen one of several. */
+  --fabula-field: #fff;
+  --fabula-control: #fff;
+  --fabula-control-hover: color-mix(in oklab, var(--color-ink-900) 5%, #fff);
+  --fabula-chosen: #fff;
+
+  --fabula-shade: 0.09;
+  --fabula-raised-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  /* The page as a sheet on the shell; what lies behind a dialog. */
+  --fabula-sheet-shadow: 0 0 0 1px var(--ui-border), 0 1px 5px rgb(0 0 0 / 0.05);
+  --fabula-veil: rgb(12 16 18 / 0.34);
+  --fabula-away: #000;
+}
+
+.dark {
+  /* A field is a well, darker than what it lies in. */
+  --fabula-field: rgb(0 0 0 / 0.24);
+  --fabula-control: rgb(255 255 255 / 0.06);
+  --fabula-control-hover: rgb(255 255 255 / 0.11);
+  --fabula-chosen: rgb(255 255 255 / 0.11);
+
+  --fabula-shade: 0.4;
+  /* No shadow shows on dark: a card is lit along its upper edge instead. */
+  --fabula-raised-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  --fabula-sheet-shadow: 0 0 0 1px var(--ui-border), 0 0 24px rgb(0 0 0 / 0.28);
+  --fabula-veil: rgb(0 0 0 / 0.6);
+  --fabula-away: #fff;
+}

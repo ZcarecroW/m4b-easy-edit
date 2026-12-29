@@ -1,0 +1,11 @@
+{
+  "$comment": "Limits checked by `pnpm perf` before every release (scripts/perf-gate.mjs, fabula-quality). An app that needs more (media, 3D) raises its own number and says why in the README.",
+  "initialJsGzipKB": 300,
+  "installerMB": 15,
+  "coldStartMs": 3000,
+  "warmStartMsMedian": 1500,
+  "privateMBMedian": 350,
+  "idleCpuPctMedian": 1,
+  "minimizedPrivateMB": 30,
+  "restoreMs": 2000
+}

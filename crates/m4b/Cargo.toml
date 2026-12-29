@@ -1,0 +1,44 @@
+[package]
+name = "m4b"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+description = "Engine of M4B Easy Edit: reads, converts and writes audiobooks. No window, no Tauri."
+license = "MIT"
+publish = false
+workspace = "../../src-tauri"
+
+[features]
+# Makes small audiobooks with a computer voice: for the tests here and for those of the app.
+testing = []
+
+[dependencies]
+# AAC, HE-AAC, xHE-AAC by Fraunhofer
+fdk = { path = "../fdk" }
+# title, author, cover ... (the ilst box)
+mp4ameta = "0.13"
+# other formats an M4B may hold
+symphonia-core = "0.6.1"
+symphonia-codec-alac = "0.6.1"
+symphonia-bundle-flac = "0.6.1"
+symphonia-bundle-mp3 = "0.6.1"
+# sample rates
+rubato = "5.2"
+audioadapter-buffers = "5.2"
+# loudness by EBU R 128
+ebur128 = "0.1.11"
+# pictures: only these three formats, all decoders in Rust
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+tempfile = "3.27"
+thiserror = "2"
+
+[dev-dependencies]
+m4b = { path = ".", features = ["testing"] }
+
+[[example]]
+name = "make_books"
+required-features = ["testing"]
+
+[[example]]
+name = "convert"
+required-features = ["testing"]

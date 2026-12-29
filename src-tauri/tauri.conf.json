@@ -1,0 +1,105 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "M4B Easy Edit",
+  "version": "../package.json",
+  "identifier": "vision.fabula.m4beasyedit",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "M4B Easy Edit",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "visible": false,
+        "dragDropEnabled": true,
+        "zoomHotkeysEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self' ipc: http://ipc.localhost",
+        "connect-src": "'self' ipc: http://ipc.localhost",
+        "img-src": "'self' cover: http://cover.localhost data:",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self' data:"
+      },
+      "freezePrototype": true,
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "appimage",
+      "deb",
+      "rpm"
+    ],
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "LICENCES.txt": "LICENCES.txt"
+    },
+    "category": "Music",
+    "shortDescription": "Change the audio format and quality of audiobooks",
+    "longDescription": "M4B Easy Edit changes audiobooks in M4B format: audio format, quality and volume, title, cover and chapters.",
+    "homepage": "https://github.com/ZcarecroW/m4b-easy-edit",
+    "license": "MIT",
+    "copyright": "fabula.vision",
+    "linux": {
+      "deb": {
+        "depends": [
+          "libasound2"
+        ]
+      },
+      "rpm": {
+        "depends": [
+          "alsa-lib"
+        ]
+      }
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "German"
+        ],
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "./windows/installer-sidebar.bmp",
+        "installerHooks": "./windows/installer-hooks.nsh"
+      }
+    },
+    "publisher": "fabula.vision"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgwOENCNjg0QTMyQzk2OUMKUldTY2xpeWpoTGFNZ014SUVONFpXNktmekk4QjdxbHhqL2t3dEZRQlM5MCs4ak9rYUFad2V5Z3gK",
+      "endpoints": [
+        "https://github.com/ZcarecroW/m4b-easy-edit/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      },
+      "requireSignedVersion": true
+    }
+  }
+}

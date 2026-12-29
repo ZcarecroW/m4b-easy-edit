@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary
+
+# Fraunhofer's source, exactly as published (vendor/README.md)
+vendor/fdk-aac/** -text linguist-vendored
+
+# written by pnpm licences
+src-tauri/LICENCES.txt linguist-generated

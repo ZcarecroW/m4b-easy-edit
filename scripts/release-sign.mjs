@@ -1,8 +1,9 @@
 // The owner's part of a release: pnpm release:sign [v1.0.0]
 // Takes the files from the draft that .github/workflows/release.yml has made, checks GitHub's proof that exactly this
-// workflow built them from exactly this tag, signs them with the updater key and adds latest.json, which installed apps
+// workflow built them from exactly the commit this tag has on this PC, signs them with the updater key and adds latest.json, which installed apps
 // ask for updates. The key stays on this PC (~/.tauri/m4b-easy-edit.key; TAURI_SIGNING_PRIVATE_KEY_PASSWORD if it has a
 // password). Publishing is left to a person.
+// The tag is never fetched here: somebody who has taken over the GitHub account could move it to a commit of their own.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
@@ -31,6 +32,14 @@ process.on('uncaughtException', (error) => {
 })
 const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8' })
 
+const commit = (() => {
+  try {
+    return execFileSync('git', ['rev-parse', '--verify', '--end-of-options', `refs/tags/${tag}^{commit}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return fail(`there is no tag ${tag} on this PC - only what was tagged here is signed`)
+  }
+})()
+
 if (!existsSync(key)) fail(`the private key ${key} is missing - only the project owner can sign a release`)
 const release = JSON.parse(gh('release', 'view', tag, '-R', REPO, '--json', 'isDraft,isPrerelease,body,url'))
 if (!release.isDraft) fail(`${tag} is published already`)
@@ -46,8 +55,8 @@ try {
     const [name, ...others] = files.filter((file) => file.endsWith(ending))
     if (!name || others.length || !name.includes(version)) fail(`expected one *${ending} of ${version}, found: ${files.join(', ')}`)
     const file = join(folder, name)
-    gh('attestation', 'verify', file, '-R', REPO, '--signer-workflow', `${REPO}/.github/workflows/release.yml`, '--source-ref', `refs/tags/${tag}`, '--deny-self-hosted-runners')
-    console.log(`${name}: built by GitHub from ${tag}`)
+    gh('attestation', 'verify', file, '-R', REPO, '--signer-workflow', `${REPO}/.github/workflows/release.yml`, '--source-ref', `refs/tags/${tag}`, '--source-digest', commit, '--signer-digest', commit, '--deny-self-hosted-runners')
+    console.log(`${name}: built by GitHub from ${tag}, commit ${commit.slice(0, 12)}`)
 
     const password = process.env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ?? ''
     const tauri = [join(root, 'node_modules/@tauri-apps/cli/tauri.js'), 'signer', 'sign', '-f', key, '-p', password, '--app-version', version, file]

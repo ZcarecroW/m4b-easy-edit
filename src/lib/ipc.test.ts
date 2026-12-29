@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { AppInfo } from '@/bindings/AppInfo'
 import { api, IpcError } from './ipc'
 
-const info: AppInfo = { version: '1.0.0', os: 'windows', arch: 'x86_64' }
+const info: AppInfo = { version: '1.0.0', os: 'windows', updatesItself: true, arch: 'x86_64' }
 
 describe('ipc', () => {
   it('returns typed command results', async () => {

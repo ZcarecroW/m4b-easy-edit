@@ -18,6 +18,7 @@ use tokio::sync::Notify;
 use ts_rs::TS;
 
 use crate::error::{AppError, AppResult};
+use crate::jobs::Jobs;
 use crate::library::lock;
 use crate::system::{self, Work};
 use crate::{background, window};
@@ -26,6 +27,8 @@ use crate::{background, window};
 const FILE: &str = "settings.json";
 const POLICY: &str = "updates";
 const CHECKED: &str = "updatesChecked";
+/// After a regular check, whatever came out of it. Without internet it is tried again then.
+const PAUSE: Duration = Duration::from_secs(30 * 60);
 
 /// When to look for updates by itself.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -89,17 +92,33 @@ struct Inner {
     update: Option<Update>,
     /// The loaded installer.
     loaded: Option<Vec<u8>>,
+    /// The user has asked for it, so it does not matter whether the app may install updates by itself.
+    wanted: bool,
+}
+
+impl Inner {
+    /// The app may not install updates by itself any more: a loaded one nobody has asked for is only an available one again.
+    fn forbid(&mut self) -> Option<UpdateState> {
+        let UpdateState::Ready { version, notes } = self.state.clone() else { return None };
+        if self.wanted {
+            return None;
+        }
+        self.loaded = None;
+        Some(UpdateState::Available { version, notes })
+    }
 }
 
 pub struct Updates {
     inner: Mutex<Inner>,
     policy_changed: Notify,
+    /// Held while an update is loaded: whoever wants it, too, waits for that.
+    loading: tokio::sync::Mutex<()>,
 }
 
 impl Default for Updates {
     fn default() -> Self {
-        let inner = Inner { state: UpdateState::Idle, update: None, loaded: None };
-        Self { inner: Mutex::new(inner), policy_changed: Notify::new() }
+        let inner = Inner { state: UpdateState::Idle, update: None, loaded: None, wanted: false };
+        Self { inner: Mutex::new(inner), policy_changed: Notify::new(), loading: Default::default() }
     }
 }
 
@@ -127,6 +146,12 @@ pub fn policy(app: &AppHandle) -> UpdatePolicy {
 pub fn set_policy(app: &AppHandle, policy: UpdatePolicy) -> AppResult<()> {
     let store = app.store(FILE).map_err(|e| AppError::InvalidInput(e.to_string()))?;
     store.set(POLICY, json!(policy));
+    if !policy.install {
+        let state = lock(&updates(app).inner).forbid();
+        if let Some(state) = state {
+            set(app, state);
+        }
+    }
     updates(app).policy_changed.notify_one();
     Ok(())
 }
@@ -138,6 +163,11 @@ fn now() -> u64 {
 /// Installed in a way the app can update without asking for a password.
 fn can_install_quietly() -> bool {
     matches!(tauri::utils::platform::bundle_type(), Some(BundleType::Nsis | BundleType::AppImage))
+}
+
+/// What the settings can promise. A `.deb` or `.rpm` belongs to the system, which asks for a password.
+pub fn can_install_by_itself() -> bool {
+    !matches!(tauri::utils::platform::bundle_type(), Some(BundleType::Deb | BundleType::Rpm))
 }
 
 /// Looks for updates in the background as the settings say. Not in tests and not while developing: these programs were
@@ -159,6 +189,7 @@ pub fn start(app: &AppHandle) {
         tokio::time::sleep(Duration::from_secs(4)).await;
         if policy(&app).at_start {
             look(&app).await;
+            pause(&app, PAUSE).await;
         }
         loop {
             let checked = app.store(FILE).ok().and_then(|s| s.get(CHECKED)).and_then(|v| v.as_u64());
@@ -166,17 +197,24 @@ pub fn start(app: &AppHandle) {
             // never more than an hour at once: a computer that was asleep would otherwise look much too late
             let nap = wait.unwrap_or(Duration::MAX).min(Duration::from_secs(3600));
             if wait.is_none_or(|w| w > Duration::ZERO) {
-                let updates = updates(&app);
-                tokio::select! {
-                    () = tokio::time::sleep(nap) => {}
-                    () = updates.policy_changed.notified() => {}
-                }
+                pause(&app, nap).await;
                 continue;
             }
             system::until_allowed(Work::Light).await;
             look(&app).await;
+            // Always: a check may do nothing (an update is loaded already) or fail, and then it is still due.
+            pause(&app, PAUSE).await;
         }
     });
+}
+
+/// Until the time is over or the settings are different ones.
+async fn pause(app: &AppHandle, time: Duration) {
+    let updates = updates(app);
+    tokio::select! {
+        () = tokio::time::sleep(time) => {}
+        () = updates.policy_changed.notified() => {}
+    }
 }
 
 /// The updater starts an installer from the temp folder and leaves it there (`<product>-<version>-updater-<random>`).
@@ -203,7 +241,9 @@ async fn look(app: &AppHandle) {
     match check(app).await {
         Ok(UpdateState::Available { .. }) if policy(app).install && can_install_quietly() => {
             system::until_allowed(Work::Download).await;
-            if let Err(e) = download(app).await {
+            // hours may have passed
+            let still = matches!(state(app), UpdateState::Available { .. }) && policy(app).install;
+            if still && let Err(e) = download(app).await {
                 log::warn!("update: {e}");
             }
         }
@@ -212,8 +252,6 @@ async fn look(app: &AppHandle) {
             log::info!("no answer about updates: {e}");
             // no internet is no news
             set(app, UpdateState::Idle);
-            // and not again in the next second
-            remember_check(app);
         }
     }
 }
@@ -252,9 +290,20 @@ pub async fn check(app: &AppHandle) -> AppResult<UpdateState> {
     Ok(next)
 }
 
+/// The user wants this update: loads it. Whatever happens next, it is installed at the latest when the app is closed.
+pub async fn load(app: &AppHandle) -> AppResult<()> {
+    lock(&updates(app).inner).wanted = true;
+    download(app).await
+}
+
 /// Loads the update that was found. The signature is checked here.
 async fn download(app: &AppHandle) -> AppResult<()> {
-    let update = lock(&updates(app).inner).update.clone();
+    let updates = updates(app);
+    let _turn = updates.loading.lock().await;
+    if lock(&updates.inner).loaded.is_some() {
+        return Ok(());
+    }
+    let update = lock(&updates.inner).update.clone();
     let update = update.ok_or_else(|| AppError::InvalidInput("no update was found".into()))?;
     let version = update.version.clone();
     set(app, UpdateState::Downloading { version: version.clone(), progress: 0.0 });
@@ -275,8 +324,13 @@ async fn download(app: &AppHandle) -> AppResult<()> {
         .await;
     match loaded {
         Ok(bytes) => {
-            lock(&updates(app).inner).loaded = Some(bytes);
+            lock(&updates.inner).loaded = Some(bytes);
             set(app, UpdateState::Ready { version, notes: update.body.unwrap_or_default() });
+            // switched off while it was loading
+            let state = if policy(app).install { None } else { lock(&updates.inner).forbid() };
+            if let Some(state) = state {
+                set(app, state);
+            }
             Ok(())
         }
         Err(e) => {
@@ -286,11 +340,20 @@ async fn download(app: &AppHandle) -> AppResult<()> {
     }
 }
 
-/// "Install and restart": loads the update if necessary and ends this program.
+/// "Install and restart": installs the loaded update and ends this program - but never while a book is being saved. Then it
+/// stays ready until the app is closed.
 pub async fn install(app: &AppHandle) -> AppResult<()> {
-    if lock(&updates(app).inner).loaded.is_none() {
-        download(app).await?;
+    let jobs = app.state::<Jobs>();
+    if !jobs.close_unless_saving() {
+        return Ok(());
     }
+    let result = install_now(app);
+    // still here: it did not work
+    jobs.open();
+    result
+}
+
+fn install_now(app: &AppHandle) -> AppResult<()> {
     let (update, bytes) = {
         let updates = updates(app);
         let mut inner = lock(&updates.inner);
@@ -316,6 +379,9 @@ pub fn install_at_exit(app: &AppHandle) {
     let (update, bytes) = {
         let updates = updates(app);
         let mut inner = lock(&updates.inner);
+        if !inner.wanted && !policy(app).install {
+            return;
+        }
         (inner.update.take(), inner.loaded.take())
     };
     if let (Some(update), Some(bytes)) = (update, bytes) {
@@ -341,6 +407,24 @@ mod tests {
         // the clock was set back
         assert_eq!(daily.wait(Some(2_000_000), 1_000_000), hours(0));
         assert_eq!(UpdatePolicy { every_hours: 0, ..daily }.wait(None, 1_000_000), None);
+    }
+
+    #[test]
+    fn nothing_is_installed_against_the_settings() {
+        let ready = UpdateState::Ready { version: "2.0.0".into(), notes: "new".into() };
+        let inner = |state: &UpdateState, wanted| Inner {
+            state: state.clone(),
+            update: None,
+            loaded: Some(vec![1]),
+            wanted,
+        };
+        let mut by_itself = inner(&ready, false);
+        let available = UpdateState::Available { version: "2.0.0".into(), notes: "new".into() };
+        assert_eq!((by_itself.forbid(), by_itself.loaded), (Some(available), None));
+        // the user has asked for it
+        let mut asked = inner(&ready, true);
+        assert_eq!((asked.forbid(), asked.loaded), (None, Some(vec![1])));
+        assert_eq!(inner(&UpdateState::Current, false).forbid(), None);
     }
 
     #[test]

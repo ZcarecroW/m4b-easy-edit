@@ -23,8 +23,11 @@ const showError = useErrorToast()
 
 // Kept by Rust, which also looks for updates while this interface does not exist.
 const policy = ref<UpdatePolicy | null>(null)
+/** Not a package of the system, which asks for a password. */
+const updatesItself = ref(true)
 onMounted(async () => {
   try {
+    updatesItself.value = (await api.appInfo()).updatesItself
     policy.value = await api.updatePolicy()
     watch(policy, (value) => value && void api.setUpdatePolicy(value).catch(showError), { deep: true })
   } catch (error) {
@@ -100,8 +103,8 @@ const saveModes = computed(() => [
             <UFormField :label="t('settings.updateEvery')" :description="t('settings.updateEveryHint')" orientation="horizontal">
               <USelect v-model="policy.everyHours" :items="intervals" class="w-48" data-testid="update-every" />
             </UFormField>
-            <UFormField :label="t('settings.updateInstall')" :description="t('settings.updateInstallHint')" orientation="horizontal">
-              <USwitch v-model="policy.install" data-testid="update-install" />
+            <UFormField :label="t('settings.updateInstall')" :description="updatesItself ? t('settings.updateInstallHint') : t('settings.updateInstallNot')" orientation="horizontal">
+              <USwitch v-model="policy.install" :disabled="!updatesItself" data-testid="update-install" />
             </UFormField>
           </template>
           <div>

@@ -151,6 +151,7 @@
     "more": "More options",
     "suffix": "edited",
     "all": "Convert all {n}",
+    "allSave": "Save all {n}",
     "allTitle": "Replace {n} originals?",
     "allText": "Every audiobook is written anew with these settings. The originals go to the recycle bin.",
     "allOk": "Replace {n}",
@@ -168,7 +169,10 @@
     "damaged": "One place in the original is damaged and is silent now. | {n} places in the original are damaged and are silent now.",
     "notReplacedDamaged": "That is why the original was not replaced.",
     "notReplaced": "The original could not be replaced ({reason}). The new audiobook is next to it.",
-    "originalKept": "There is no recycle bin here. The original is now called {path}"
+    "otherName": "The chosen name was not possible ({reason}), so the new audiobook has this one.",
+    "originalKept": "There is no recycle bin here. The original is now called {path}",
+    "locked": "Not possible right now",
+    "lockedText": "This audiobook is being saved. Choose the cover again afterwards."
   },
   "problem": {
     "unknown": {
@@ -211,6 +215,7 @@
     "weekly": "Weekly",
     "updateInstall": "Install updates by itself",
     "updateInstallHint": "Loads new versions in the background and installs them when you close the app. Otherwise the app asks first.",
+    "updateInstallNot": "Not possible with this package: your system asks for the password. The app tells you when there is a new version.",
     "checkUpdates": "Check for updates now",
     "meteredTitle": "Download the update now?",
     "meteredText": "Your internet connection is metered. The update can use up data volume or cost money.",

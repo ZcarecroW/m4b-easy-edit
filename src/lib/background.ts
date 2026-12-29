@@ -24,13 +24,17 @@ export function parseView(value: string | null): View | null {
   }
 }
 
-/** In main.ts before mounting: go back to the last view of this app run; returns its app state. */
-export async function restoreView(router: Router): Promise<Record<string, unknown>> {
-  if (!isTauri()) return {}
+let last: Record<string, unknown> = {}
+/** What the app wanted back from its last view; complete once `restoreView` is done. */
+export const lastView = () => last
+
+/** In main.ts before mounting: go back to the last view of this app run; `lastView()` then has its app state. */
+export async function restoreView(router: Router): Promise<void> {
+  if (!isTauri()) return
   const view = parseView(await invoke<string | null>('ui_session').catch(() => null))
-  if (!view) return {}
+  if (!view) return
   if (router.resolve(view.path).matched.length) await router.replace(view.path)
-  return view.state
+  last = view.state
 }
 
 /** In the shell: tell Rust about every view change (a few bytes, only on change). */

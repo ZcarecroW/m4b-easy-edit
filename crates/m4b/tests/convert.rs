@@ -192,3 +192,30 @@ fn the_comparison_shows_the_same_moment() {
         }
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn the_new_book_has_the_rights_of_the_original() {
+    use std::os::unix::fs::{MetadataExt, PermissionsExt, chown};
+    let folder = tempfile::tempdir().unwrap();
+    let original = folder.path().join("book.m4b");
+    make(&original, &Recipe { seconds: 3.0, ..Recipe::default() }).unwrap();
+    // Works only for root (in a container); everybody else tests with their own group.
+    let _ = chown(&original, None, Some(12345));
+    for (before, after) in [(0o644, 0o644), (0o640, 0o640), (0o664, 0o664), (0o444, 0o644), (0o600, 0o600)] {
+        std::fs::set_permissions(&original, std::fs::Permissions::from_mode(before)).unwrap();
+        let book = Book::open(&original).unwrap();
+        let target = folder.path().join(format!("{before:o}.m4b"));
+        let cancel = AtomicBool::new(false);
+        let changes = Changes {
+            details: Some(Details { title: "Neu".into(), ..book.details.clone() }),
+            ..Changes::default()
+        };
+        save(&book, &changes, folder.path(), "test", &control(&cancel))
+            .unwrap()
+            .name(&target, false)
+            .unwrap();
+        let (new, old) = (target.metadata().unwrap(), original.metadata().unwrap());
+        assert_eq!((new.permissions().mode() & 0o777, new.gid()), (after, old.gid()), "{before:o}");
+    }
+}

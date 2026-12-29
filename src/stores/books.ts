@@ -118,18 +118,19 @@ export const useBooksStore = defineStore('books', () => {
     })
   }
 
-  /** The interface is new: takes over what Rust still has. */
-  async function restore() {
+  /** The interface is new: takes over what Rust still has. `last`: the book that was shown before. */
+  async function restore(last?: unknown) {
     for (const info of await api.books()) add(info)
-    selected.value ??= entries.value[0]?.info.id ?? null
+    selected.value ??= (entries.value.find((e) => e.info.id === last) ?? entries.value[0])?.info.id ?? null
   }
 
-  async function open(paths: string[]) {
-    if (!paths.length) return
+  /** Without paths: the files the program was started with. */
+  async function open(paths?: string[]) {
+    if (paths && !paths.length) return
     opening.value++
     try {
       let first: number | null = null
-      for (const answer of await api.openBooks(paths)) {
+      for (const answer of await (paths ? api.openBooks(paths) : api.openLaunchFiles())) {
         if (answer.kind === 'book') {
           add(answer.book)
           first ??= answer.book.id
@@ -160,10 +161,17 @@ export const useBooksStore = defineStore('books', () => {
     entry.cover = { kind: 'keep' }
   }
 
-  async function choosePicture(entry: Entry, path: string) {
+  /** False: the book is being saved, so nothing about it may change now. Reading a large picture takes a moment, too. */
+  async function choosePicture(entry: Entry, path: string): Promise<boolean> {
+    if (entry.work || entry.waiting) return false
     const picture = await api.choosePicture(path)
+    if (entry.work || entry.waiting) {
+      void api.dropPicture(picture)
+      return false
+    }
     if (entry.cover.kind === 'new') void api.dropPicture(entry.cover.picture)
     entry.cover = { kind: 'new', picture }
+    return true
   }
 
   function removePicture(entry: Entry) {
@@ -183,6 +191,10 @@ export const useBooksStore = defineStore('books', () => {
     entry.saved = null
     entry.failure = null
     entry.work = { job, phase: entry.sound ? 'converting' : 'writing', progress: 0, since: Date.now() }
+    // What is saved is what stands here now, whatever is typed in the meantime.
+    const what = edits(entry)
+    const sent = copy({ details: entry.details, chapters: entry.chapters, sound: entry.sound })
+    let savedState = what
     try {
       const request = {
         book: entry.info.id,
@@ -201,12 +213,14 @@ export const useBooksStore = defineStore('books', () => {
       })
       entry.saved = saved
       if (saved.book) {
+        const untouched = edits(entry) === what
         entry.info = saved.book
-        entry.details = copy(saved.book.details)
-        entry.chapters = copy(saved.book.chapters)
+        if (same(entry.details, sent.details)) entry.details = copy(saved.book.details)
+        if (same(entry.chapters, sent.chapters)) entry.chapters = copy(saved.book.chapters)
         entry.cover = { kind: 'keep' }
         // converted once is enough
-        entry.sound = null
+        if (same(entry.sound, sent.sound)) entry.sound = null
+        savedState = untouched ? edits(entry) : ''
       }
     } catch (error) {
       const failure = toFailure(error)
@@ -214,7 +228,7 @@ export const useBooksStore = defineStore('books', () => {
       else throw error
     } finally {
       entry.work = null
-      entry.outcomeOf = edits(entry)
+      entry.outcomeOf = savedState
     }
   }
 
@@ -225,7 +239,18 @@ export const useBooksStore = defineStore('books', () => {
       for (const entry of all) {
         // closed or cancelled meanwhile
         if (!entry.waiting || !entries.value.includes(entry)) continue
-        await save(entry, await targetOf(entry))
+        let target: SaveTarget
+        try {
+          target = await targetOf(entry)
+        } catch (error) {
+          // This book cannot be saved like that; the others can.
+          entry.waiting = false
+          entry.saved = null
+          entry.failure = toFailure(error)
+          entry.outcomeOf = edits(entry)
+          continue
+        }
+        if (entry.waiting) await save(entry, target)
       }
     } catch {
       // cancelled: the rest does not start

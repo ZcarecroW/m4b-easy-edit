@@ -7,29 +7,55 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use crate::efficiency::{self, FullSpeed};
-use crate::error::AppResult;
+use crate::error::{AppError, AppResult};
 use crate::library::lock;
 use crate::saving::Means;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    /// Writes a book: nothing may interrupt it but the user.
+    Save,
+    /// Only finds something out.
+    Look,
+}
+
+#[derive(Default)]
+struct List {
+    running: HashMap<u32, (Kind, Arc<AtomicBool>)>,
+    /// The program is about to be replaced by a new version: nothing begins any more.
+    closed: bool,
+}
+
 #[derive(Default)]
 pub struct Jobs {
-    running: Mutex<HashMap<u32, Arc<AtomicBool>>>,
+    list: Mutex<List>,
 }
 
 impl Jobs {
     pub fn cancel(&self, job: u32) {
-        if let Some(flag) = lock(&self.running).get(&job) {
+        if let Some((_, flag)) = lock(&self.list).running.get(&job) {
             flag.store(true, Ordering::Relaxed);
         }
     }
 
     pub fn busy(&self) -> bool {
-        !lock(&self.running).is_empty()
+        !lock(&self.list).running.is_empty()
+    }
+
+    /// `true`: no book is being saved, and nothing can begin until [`Jobs::open`].
+    pub fn close_unless_saving(&self) -> bool {
+        let mut list = lock(&self.list);
+        list.closed = list.running.values().all(|(kind, _)| *kind != Kind::Save);
+        list.closed
+    }
+
+    pub fn open(&self) {
+        lock(&self.list).closed = false;
     }
 
     /// The program ends: gives running jobs a moment to remove their unfinished files.
     pub fn end_all(&self) {
-        for flag in lock(&self.running).values() {
+        for (_, flag) in lock(&self.list).running.values() {
             flag.store(true, Ordering::Relaxed);
         }
         let begin = Instant::now();
@@ -42,10 +68,17 @@ impl Jobs {
     pub async fn run<T: Send + 'static>(
         &self,
         job: u32,
+        kind: Kind,
         work: impl FnOnce(&Means) -> AppResult<T> + Send + 'static,
     ) -> AppResult<T> {
         let cancel = Arc::new(AtomicBool::new(false));
-        lock(&self.running).insert(job, cancel.clone());
+        {
+            let mut list = lock(&self.list);
+            if list.closed {
+                return Err(AppError::InvalidInput("an update is being installed".into()));
+            }
+            list.running.insert(job, (kind, cancel.clone()));
+        }
         let _full_speed = FullSpeed::hold();
         let result = efficiency::run_batch(move || {
             let _awake = Awake::keep();
@@ -56,7 +89,7 @@ impl Jobs {
             })
         })
         .await;
-        lock(&self.running).remove(&job);
+        lock(&self.list).running.remove(&job);
         result?
     }
 }
@@ -99,7 +132,7 @@ mod tests {
     fn jobs_can_be_cancelled_and_leave_the_list() {
         let jobs = Arc::new(Jobs::default());
         let other = jobs.clone();
-        let result = tauri::async_runtime::block_on(jobs.run(7, move |means| {
+        let result = tauri::async_runtime::block_on(jobs.run(7, Kind::Save, move |means| {
             assert!(other.busy());
             other.cancel(8);
             assert!(!means.cancel.load(Ordering::Relaxed));
@@ -109,5 +142,25 @@ mod tests {
         assert_eq!(result.unwrap_err().kind(), AppErrorKind::Cancelled);
         assert!(!jobs.busy());
         jobs.end_all();
+    }
+
+    #[test]
+    fn an_update_waits_for_jobs_and_jobs_for_the_update() {
+        let jobs = Arc::new(Jobs::default());
+        let other = jobs.clone();
+        let run = |kind, work: Box<dyn FnOnce() + Send>| {
+            tauri::async_runtime::block_on(jobs.run(1, kind, move |_| {
+                work();
+                Ok(())
+            }))
+        };
+        run(Kind::Save, Box::new(move || assert!(!other.close_unless_saving()))).unwrap();
+        let other = jobs.clone();
+        run(Kind::Look, Box::new(move || assert!(other.close_unless_saving()))).unwrap();
+        let refused = run(Kind::Save, Box::new(|| panic!("must not run")));
+        assert_eq!(refused.unwrap_err().kind(), AppErrorKind::InvalidInput);
+        // it did not work out
+        jobs.open();
+        run(Kind::Save, Box::new(|| {})).unwrap();
     }
 }

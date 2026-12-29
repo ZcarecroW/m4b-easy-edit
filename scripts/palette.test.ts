@@ -15,7 +15,8 @@ describe('the colours of an app', () => {
   it('can be read with every accent, on every level, in light and dark mode', () => {
     const failed = accents.flatMap((accent) => checks(palette(accent)).filter(([, measured, wanted]) => measured < wanted).map(([what, measured]) => `${accent} ${what}: ${measured.toFixed(2)}`))
     expect(failed).toEqual([])
-  })
+    // much to calculate: more than the usual 5 seconds when the computer is busy
+  }, 60_000)
 
   it('has levels that can be told apart, and states that show on each of them', () => {
     for (const accent of accents) {

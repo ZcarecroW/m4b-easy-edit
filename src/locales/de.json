@@ -151,6 +151,7 @@
     "more": "Weitere Möglichkeiten",
     "suffix": "bearbeitet",
     "all": "Alle {n} umwandeln",
+    "allSave": "Alle {n} speichern",
     "allTitle": "{n} Originale ersetzen?",
     "allText": "Jedes Hörbuch wird mit diesen Einstellungen neu geschrieben. Die Originale kommen in den Papierkorb.",
     "allOk": "{n} ersetzen",
@@ -168,7 +169,10 @@
     "damaged": "Eine Stelle des Originals ist beschädigt und jetzt stumm. | {n} Stellen des Originals sind beschädigt und jetzt stumm.",
     "notReplacedDamaged": "Das Original wurde deshalb nicht ersetzt.",
     "notReplaced": "Das Original ließ sich nicht ersetzen ({reason}). Das neue Hörbuch liegt daneben.",
-    "originalKept": "Hier gibt es keinen Papierkorb. Das Original heißt jetzt {path}"
+    "otherName": "Der gewählte Name war nicht möglich ({reason}), darum hat das neue Hörbuch diesen.",
+    "originalKept": "Hier gibt es keinen Papierkorb. Das Original heißt jetzt {path}",
+    "locked": "Das geht gerade nicht",
+    "lockedText": "Dieses Hörbuch wird gerade gespeichert. Wähle das Cover danach noch einmal."
   },
   "problem": {
     "unknown": {
@@ -211,6 +215,7 @@
     "weekly": "Wöchentlich",
     "updateInstall": "Updates selbst installieren",
     "updateInstallHint": "Lädt neue Versionen im Hintergrund und installiert sie, wenn du die App schließt. Sonst fragt die App vorher.",
+    "updateInstallNot": "Mit diesem Paket nicht möglich: Dein System fragt nach dem Passwort. Die App sagt dir, wenn es eine neue Version gibt.",
     "checkUpdates": "Jetzt nach Updates suchen",
     "meteredTitle": "Update jetzt laden?",
     "meteredText": "Deine Internetverbindung ist getaktet. Das Update kann Datenvolumen verbrauchen oder Kosten verursachen.",

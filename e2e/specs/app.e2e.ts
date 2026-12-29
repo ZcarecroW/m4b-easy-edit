@@ -93,6 +93,20 @@ describe('M4B Easy Edit', () => {
     expect(hash(SHORT)).toBe(before_[SHORT])
   })
 
+  it('Ctrl+S also saves the start of a chapter that is still being typed', async () => {
+    const all = files()
+    await write($$('input[data-testid="chapter-start"], [data-testid="chapter-start"] input')[1]!, '0:00:02')
+    await browser.keys(['Control', 's'])
+    await browser.keys(['Control'])
+    await browser.waitUntil(() => files().length === all.length + 1, { timeout: 30000 })
+    await byId('saved').waitForDisplayed({ timeout: 30000 })
+    const made = files().find((name) => !all.includes(name))!
+    await openBooks(made.replace(/\.m4b$/, ''))
+    await showTab(2)
+    const starts = await $$('input[data-testid="chapter-start"], [data-testid="chapter-start"] input').map((input) => input.getValue())
+    expect(starts[1]).toMatch(/^0:(00:)?02/)
+  })
+
   it('puts the new book in the place of the original when that is wanted', async () => {
     // (the originals of tests go to a folder of the test, not to the recycle bin of the user)
     const all = files()

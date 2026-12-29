@@ -15,8 +15,8 @@ use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager, State};
 use ts_rs::TS;
 
-use crate::error::{AppError, AppErrorKind, AppResult};
-use crate::jobs::Jobs;
+use crate::error::{AppErrorKind, AppResult};
+use crate::jobs::{Jobs, Kind};
 use crate::library::{BookInfo, Library, LoudnessInfo, Outlook, SoundSettings, files_in, shown};
 use crate::player::{Player, PlayerState, Speaker};
 use crate::saving::{self, Bin, Means, Reporter, SaveProgress, SaveRequest, Saved, Unfinished};
@@ -29,6 +29,8 @@ pub struct AppInfo {
     pub version: String,
     pub os: String,
     pub arch: String,
+    /// Can the app install updates without asking for a password?
+    pub updates_itself: bool,
 }
 
 #[tauri::command]
@@ -37,6 +39,7 @@ pub fn app_info(app: AppHandle) -> AppInfo {
         version: app.package_info().version.to_string(),
         os: std::env::consts::OS.to_string(),
         arch: std::env::consts::ARCH.to_string(),
+        updates_itself: updates::can_install_by_itself(),
     }
 }
 
@@ -65,6 +68,18 @@ pub enum Opened {
 /// Opens files, and all audiobooks in folders.
 #[tauri::command]
 pub async fn open_books(app: AppHandle, paths: Vec<PathBuf>) -> AppResult<Vec<Opened>> {
+    open_all(app, paths).await
+}
+
+/// Opens the files the program was started with ("Open with"). Each is given out once. The interface never gets their names
+/// first: on Linux they are not always text.
+#[tauri::command]
+pub async fn open_launch_files(app: AppHandle) -> AppResult<Vec<Opened>> {
+    let paths = app.state::<Library>().take_waiting();
+    open_all(app, paths).await
+}
+
+async fn open_all(app: AppHandle, paths: Vec<PathBuf>) -> AppResult<Vec<Opened>> {
     aside(move || {
         let library = app.state::<Library>();
         let open = |path: PathBuf| match library.open(&path) {
@@ -93,12 +108,6 @@ pub fn books(library: State<'_, Library>) -> Vec<BookInfo> {
 #[tauri::command]
 pub fn close_book(library: State<'_, Library>, book: u32) {
     library.close(book);
-}
-
-/// Files the program was started with ("Open with"). Each is given out once.
-#[tauri::command]
-pub fn take_launch_files(library: State<'_, Library>) -> Vec<String> {
-    library.take_waiting().iter().map(|p| shown(p)).collect()
 }
 
 /// Reads and checks a picture for a cover. Its number is part of its address and of a [`SaveRequest`].
@@ -137,7 +146,7 @@ pub async fn loudness(
 ) -> AppResult<LoudnessInfo> {
     let entry = app.state::<Library>().get(book)?;
     app.state::<Jobs>()
-        .run(job, move |means| {
+        .run(job, Kind::Look, move |means| {
             let progress = |p| {
                 let _ = on_progress.send(p);
             };
@@ -256,7 +265,7 @@ pub async fn save_book(
     let inner = app.clone();
     let saved = app
         .state::<Jobs>()
-        .run(job, move |means| {
+        .run(job, Kind::Save, move |means| {
             let send = |progress| {
                 let _ = on_progress.send(progress);
             };
@@ -310,11 +319,14 @@ pub async fn check_for_update(app: AppHandle) -> AppResult<UpdateState> {
     updates::check(&app).await
 }
 
-/// "Install and restart".
+/// The user wants the update that was found.
+#[tauri::command]
+pub async fn load_update(app: AppHandle) -> AppResult<()> {
+    updates::load(&app).await
+}
+
+/// "Install and restart", with a loaded update.
 #[tauri::command]
 pub async fn install_update(app: AppHandle) -> AppResult<()> {
-    if app.state::<Jobs>().busy() {
-        return Err(AppError::InvalidInput("a book is being saved".into()));
-    }
     updates::install(&app).await
 }

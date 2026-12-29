@@ -59,7 +59,7 @@ beweist es.
 ### Updates
 
 „Nach Updates suchen“ im Menü oder von selbst: beim Start, alle 6 Stunden, täglich, wöchentlich oder nie, wie du es einstellst. Die App kann Updates auch ohne
-Nachfrage laden und installieren; das tut sie dann, wenn du sie schließt. Jedes Update wird mit einem Schlüssel geprüft, der nicht auf GitHub liegt.
+Nachfrage laden und installieren; das tut sie dann, wenn du sie schließt (nicht bei `.deb` und `.rpm`: Dort fragt dein System nach dem Passwort). Jedes Update wird mit einem Schlüssel geprüft, der nicht auf GitHub liegt.
 
 ## Selbst bauen
 

@@ -39,13 +39,16 @@ watch(heard, (value) => {
 let turn = 0
 async function play() {
   const mine = ++turn
+  const converted = heard.value === 'after'
   state.value = 'preparing'
   position.value = 0
   try {
     await api.listen(
-      { book: entry.info.id, sound: entry.sound, startMs: start.value, lengthMs: LENGTH, converted: heard.value === 'after' },
+      { book: entry.info.id, sound: entry.sound, startMs: start.value, lengthMs: LENGTH, converted },
       (now) => {
         if (mine !== turn) return
+        // switched while it was being prepared
+        if (state.value === 'preparing' && converted !== (heard.value === 'after')) void api.listenTo(!converted)
         state.value = 'playing'
         position.value = now.positionMs
       },

@@ -91,6 +91,8 @@ pub struct Saved {
     pub replaced: bool,
     /// The original was to be replaced, but that was not possible: the new book lies beside it.
     pub not_replaced: Option<AppErrorKind>,
+    /// The chosen name was not possible, for this reason: the new book has another one.
+    pub other_name: Option<AppErrorKind>,
     /// The original could not go to the recycle bin and is still there, under this name.
     pub original_kept: Option<String>,
     /// The new state of the opened book, if its file was replaced.
@@ -183,10 +185,12 @@ pub fn save(
         SaveTarget::Beside { suffix } => (beside(&book.path, suffix), false),
         SaveTarget::File { path } => {
             let path = std::path::absolute(path)?;
-            let same = path == book.path;
+            let same = same_file(&path, &book.path);
             (path, same)
         }
     };
+    // A link stays a link: the file it leads to is the one that is replaced.
+    let target = if replace && target.is_symlink() { target.canonicalize()? } else { target };
     let folder = target.parent().ok_or_else(|| AppError::InvalidInput("a file without a folder".into()))?;
 
     let plan = match request.sound {
@@ -231,6 +235,7 @@ pub fn save(
         damaged,
         replaced: false,
         not_replaced: None,
+        other_name: None,
         original_kept: None,
         book: None,
     };
@@ -253,11 +258,26 @@ pub fn save(
         name_beside(finished, &target)?
     } else {
         // For a chosen file the dialog has asked whether to replace an old one.
-        finished.name(&target, matches!(request.target, SaveTarget::File { .. }))?;
-        target
+        let (overwrite, again) = match &request.target {
+            SaveTarget::Beside { suffix } => (false, beside(&book.path, suffix)),
+            _ => (true, beside(&target, "M4B Easy Edit")),
+        };
+        match finished.try_name(&target, overwrite) {
+            Ok(()) => target,
+            // Somebody else has taken the name or holds that file. An hour of work deserves a second try.
+            Err((finished, e)) => {
+                log::warn!("{}: {e}", target.display());
+                finished.name(&again, false)?;
+                // only news to somebody who has chosen the name
+                saved.other_name = overwrite.then(|| AppError::from(e).kind());
+                again
+            }
+        }
     };
     if saved.replaced {
-        saved.book = Some(library.read(request.book, &place)?.info());
+        // still opened by the name the user knows
+        let opened = if book.path.is_symlink() { &book.path } else { &place };
+        saved.book = Some(library.read(request.book, opened)?.info());
         if let CoverChange::New(number) = request.cover {
             library.drop_picture(number);
         }
@@ -265,6 +285,14 @@ pub fn save(
     saved.file_name = place.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     saved.path = shown(&place);
     Ok(saved)
+}
+
+/// Also under another name: other capital letters, a link, a drive letter for a network folder. The system knows by the
+/// number of the file; the names are compared in case a program lets nobody open it.
+fn same_file(a: &Path, b: &Path) -> bool {
+    a == b
+        || same_file::is_same_file(a, b).unwrap_or(false)
+        || matches!((a.canonicalize(), b.canonicalize()), (Ok(a), Ok(b)) if a == b)
 }
 
 /// The new file takes the name of the original. On failure everything is as before and the new file comes back.
@@ -277,7 +305,7 @@ fn put_in_place(
     if let Err(e) = std::fs::rename(original, &aside) {
         return Err((finished, e.into()));
     }
-    if let Err((finished, e)) = finished.try_name(original) {
+    if let Err((finished, e)) = finished.try_name(original, false) {
         let back = std::fs::rename(&aside, original);
         if let Err(e) = back {
             log::error!("the original is now called {}: {e}", aside.display());
@@ -308,10 +336,29 @@ pub fn beside(path: &Path, suffix: &str) -> PathBuf {
     let suffix: String =
         suffix.chars().filter(|c| !c.is_control() && !FORBIDDEN.contains(c)).take(60).collect();
     let extension = path.extension().map_or("m4b".into(), |x| x.to_string_lossy().into_owned());
-    let name = if suffix.trim().is_empty() { stem.to_owned() } else { format!("{stem} ({})", suffix.trim()) };
-    let first = path.with_file_name(format!("{name}.{extension}"));
-    let more = (2..).map(|n| path.with_file_name(format!("{name} {n}.{extension}")));
+    let behind = if suffix.trim().is_empty() { String::new() } else { format!(" ({})", suffix.trim()) };
+    let named = |number: String| {
+        let end = format!("{behind}{number}.{extension}");
+        path.with_file_name(format!("{}{end}", shortened(stem, LONGEST_NAME.saturating_sub(length(&end)))))
+    };
+    let first = named(String::new());
+    let more = (2..).map(|n| named(format!(" {n}")));
     std::iter::once(first).chain(more).find(|p| !p.exists()).expect("there is always a next number")
+}
+
+/// No file system takes longer names: Windows counts UTF-16 units, Linux bytes.
+const LONGEST_NAME: usize = 255;
+
+fn length(name: &str) -> usize {
+    if cfg!(windows) { name.encode_utf16().count() } else { name.len() }
+}
+
+fn shortened(name: &str, longest: usize) -> &str {
+    let mut name = name;
+    while length(name) > longest {
+        name = &name[..name.floor_char_boundary(name.len() - 1)];
+    }
+    name.trim_end()
 }
 
 /// "Book (HE-AAC 48)" -> "Book": converting again does not make the name longer and longer.
@@ -506,6 +553,85 @@ mod tests {
         let other = shelf.folder.path().join("anders.m4b").to_string_lossy().into_owned();
         let saved = shelf.save(SaveTarget::File { path: other }, None, &shelf.bin()).unwrap();
         assert_eq!((saved.replaced, saved.file_name.as_str()), (false, "anders.m4b"));
+    }
+
+    #[test]
+    fn the_original_under_another_spelling_is_still_the_original() {
+        let shelf = Shelf::new();
+        #[cfg(windows)]
+        let alias = shelf.folder.path().join("BUCH.M4B");
+        #[cfg(unix)]
+        let alias = {
+            let link = shelf.folder.path().join("link.m4b");
+            std::os::unix::fs::symlink(shelf.folder.path().join("Buch.m4b"), &link).unwrap();
+            link
+        };
+        let path = alias.to_string_lossy().into_owned();
+        let saved = shelf.save(SaveTarget::File { path }, None, &shelf.bin()).unwrap();
+        assert!(saved.replaced);
+        assert!(shelf.folder.path().join("bin/Buch (Original).m4b").is_file());
+    }
+
+    /// The same file by two names, for the system: what a FAT stick on Linux or a second way to a network folder looks like.
+    #[test]
+    fn files_are_compared_by_what_they_are() {
+        let shelf = Shelf::new();
+        let (path, twin) = (shelf.folder.path().join("Buch.m4b"), shelf.folder.path().join("twin.m4b"));
+        std::fs::hard_link(&path, &twin).unwrap();
+        assert!(same_file(&path, &twin));
+        std::fs::copy(&path, shelf.folder.path().join("copy.m4b")).unwrap();
+        assert!(!same_file(&path, &shelf.folder.path().join("copy.m4b")));
+        assert!(!same_file(&path, &shelf.folder.path().join("missing.m4b")));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_link_stays_a_link() {
+        let shelf = Shelf::new();
+        let real = shelf.folder.path().join("Buch.m4b");
+        let shown = shelf.folder.path().join("shown");
+        std::fs::create_dir(&shown).unwrap();
+        let link = shown.join("link.m4b");
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        let id = shelf.library.open(&link).unwrap().id;
+        let linked = Shelf { id, ..shelf };
+        for target in [SaveTarget::Replace, SaveTarget::File { path: real.to_string_lossy().into() }] {
+            let saved = linked.save(target, None, &linked.bin()).unwrap();
+            assert!(saved.replaced && link.is_symlink() && !real.is_symlink());
+            assert_eq!(saved.book.unwrap().path, link.to_string_lossy());
+            assert_eq!(m4b::Book::open(&real).unwrap().details.title, "Neu");
+            assert_eq!(std::fs::read_dir(&shown).unwrap().count(), 1);
+        }
+    }
+
+    #[test]
+    fn long_names_are_shortened_and_nothing_is_lost() {
+        let shelf = Shelf::new();
+        // as long as a name may be: 125 letters of two bytes each
+        let path = shelf.folder.path().join(format!("{}.m4b", "ж".repeat(125)));
+        std::fs::rename(shelf.folder.path().join("Buch.m4b"), &path).unwrap();
+        let id = shelf.library.open(&path).unwrap().id;
+        let shelf = Shelf { id, ..shelf };
+        for target in [SaveTarget::Beside { suffix: "HE-AAC 48".into() }, SaveTarget::Replace] {
+            let saved = shelf.save(target, None, &shelf.bin()).unwrap();
+            assert!(length(&saved.file_name) <= LONGEST_NAME, "{}", saved.file_name);
+        }
+        let long = shelf.folder.path().join(format!("{}.m4b", "x".repeat(251)));
+        for n in ["", "neu"] {
+            assert_eq!(length(&beside(&long, n).file_name().unwrap().to_string_lossy()), LONGEST_NAME);
+        }
+    }
+
+    #[test]
+    fn a_name_that_was_taken_meanwhile() {
+        let shelf = Shelf::new();
+        // a folder of that name: it cannot be overwritten
+        let path = shelf.folder.path().join("neu.m4b");
+        std::fs::create_dir(&path).unwrap();
+        let target = SaveTarget::File { path: path.to_string_lossy().into() };
+        let saved = shelf.save(target, None, &shelf.bin()).unwrap();
+        assert_eq!((saved.file_name.as_str(), saved.replaced), ("neu (M4B Easy Edit).m4b", false));
+        assert!(saved.other_name.is_some());
     }
 
     #[test]

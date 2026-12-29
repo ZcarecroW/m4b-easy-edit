@@ -79,7 +79,7 @@ fn read_title(data: &[u8]) -> String {
 }
 
 /// UTF-8 or, in files of very old programs, one byte per letter.
-fn plain(text: &[u8]) -> String {
+pub(crate) fn plain(text: &[u8]) -> String {
     match std::str::from_utf8(text) {
         Ok(text) => text.to_owned(),
         Err(_) => text.iter().map(|b| char::from(*b)).collect(),
@@ -96,10 +96,12 @@ fn clean(title: &str) -> String {
 fn read_list(data: &[u8]) -> Vec<Chapter> {
     let read = || -> Result<Vec<Chapter>> {
         let mut reader = Reader(data);
-        if reader.version()? > 0 {
-            reader.u32()?;
-        }
-        let count = reader.u8()?;
+        // One byte says how many there are. mp4v2 (mp4chaps) counts beyond 255 with the three bytes before it.
+        let before = if reader.version()? > 0 { reader.u32()? } else { 0 };
+        let count = u32::from(reader.u8()?);
+        let wide = (before & 0x00ff_ffff) << 8 | count;
+        let possible = reader.0.len() / 9;
+        let count = if wide as usize <= possible.min(MOST_CHAPTERS) { wide } else { count };
         (0..count)
             .map(|_| {
                 let start = reader.u64()?;
@@ -180,5 +182,13 @@ mod tests {
     fn damaged_lists_are_ignored() {
         assert_eq!(read_list(&[]), Vec::new());
         assert_eq!(read_list(&[1, 0, 0, 0, 0, 0, 0, 0, 200, 1, 2, 3]), Vec::new());
+        // 300 of them, as mp4v2 writes it, and the same number of bytes with a count that makes no sense
+        let entries =
+            |n: u64| (0..n).flat_map(|i| [&(i * 10_000_000).to_be_bytes()[..], &[1, b'x']].concat());
+        for (head, wanted) in [([0, 0, 0, 1, 44], 300), ([0, 9, 9, 9, 3], 3), ([0, 0, 0, 0, 3], 3)] {
+            let data: Vec<u8> = [1, 0, 0, 0].into_iter().chain(head).chain(entries(wanted)).collect();
+            let list = read_list(&data);
+            assert_eq!((list.len() as u64, list[2].start_ms), (wanted, 2000));
+        }
     }
 }

@@ -145,35 +145,56 @@ impl Node {
         }
         match parse_nodes(data, depth + 1) {
             Ok(nodes) => Ok(Self { kind, body: Body::Nodes(nodes) }),
-            // Old programs left all sorts of things in here. It is not needed for the sound.
-            Err(_) if kind == *b"udta" => Ok(Self { kind, body: Body::Data(data.to_vec()) }),
+            // Old programs left all sorts of things in here. In that of the whole book (not of a track) are the details: what
+            // stands before the nonsense is still good.
+            Err(_) if kind == *b"udta" => Ok(match readable_nodes(data, depth + 1).0 {
+                nodes if depth == 1 && !nodes.is_empty() => Self { kind, body: Body::Nodes(nodes) },
+                _ => Self { kind, body: Body::Data(data.to_vec()) },
+            }),
             Err(e) => Err(e),
         }
     }
 }
 
 pub fn parse_nodes(mut data: &[u8], depth: usize) -> Result<Vec<Node>> {
-    if depth > DEEPEST {
-        return Err(Error::damaged("boxes are nested too deeply"));
-    }
     let mut nodes = Vec::new();
     // fewer than 8 bytes: the closing zero of QuickTime, or nothing that means anything
     while data.len() >= 8 {
-        let mut reader = Reader(data);
-        let short = reader.u32()?;
-        let kind = reader.array()?;
-        let (head, size) = match short {
-            0 => (8, data.len() as u64),
-            1 => (16, reader.u64()?),
-            n => (8, u64::from(n)),
-        };
-        let size = usize::try_from(size).ok().filter(|s| (head..=data.len()).contains(s));
-        let size =
-            size.ok_or_else(|| Error::damaged(format!("box {} has an impossible size", name(kind))))?;
-        nodes.push(Node::parse(kind, &data[head..size], depth)?);
-        data = &data[size..];
+        let (node, rest) = first_node(data, depth)?;
+        nodes.push(node);
+        data = rest;
     }
     Ok(nodes)
+}
+
+/// The boxes up to the first one that makes no sense, and everything from there on.
+pub fn readable_nodes(mut data: &[u8], depth: usize) -> (Vec<Node>, &[u8]) {
+    let mut nodes = Vec::new();
+    while data.len() >= 8
+        && let Ok((node, rest)) = first_node(data, depth)
+    {
+        nodes.push(node);
+        data = rest;
+    }
+    (nodes, data)
+}
+
+/// The box at the beginning, and what stands behind it.
+fn first_node(data: &[u8], depth: usize) -> Result<(Node, &[u8])> {
+    if depth > DEEPEST {
+        return Err(Error::damaged("boxes are nested too deeply"));
+    }
+    let mut reader = Reader(data);
+    let short = reader.u32()?;
+    let kind = reader.array()?;
+    let (head, size) = match short {
+        0 => (8, data.len() as u64),
+        1 => (16, reader.u64()?),
+        n => (8, u64::from(n)),
+    };
+    let size = usize::try_from(size).ok().filter(|s| (head..=data.len()).contains(s));
+    let size = size.ok_or_else(|| Error::damaged(format!("box {} has an impossible size", name(kind))))?;
+    Ok((Node::parse(kind, &data[head..size], depth)?, &data[size..]))
 }
 
 /// Readable form of a box or format name.

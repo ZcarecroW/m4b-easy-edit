@@ -30,6 +30,8 @@ enum Sizes {
 struct Chunk {
     first_sample: u32,
     offset: u64,
+    /// Which of the track's descriptions (`stsd`) belongs to these samples, from 1 on.
+    description: u32,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -110,6 +112,10 @@ impl Track {
 
     /// Every sample has to lie inside of the file. Whole chunks at once: a table may claim billions of samples.
     fn check(&self, file_length: u64) -> Result<()> {
+        // Chunks that all lie at the same place would make a file of any size out of a small one.
+        if self.bytes() > file_length {
+            return Err(Error::damaged("the index claims more sound than the file has"));
+        }
         for (i, chunk) in self.chunks.iter().enumerate() {
             let next = self.chunks.get(i + 1).map_or(self.count(), |next| next.first_sample);
             let end = chunk.offset.checked_add(self.sum(chunk.first_sample, next));
@@ -158,6 +164,31 @@ impl Track {
             offset += u64::from(size);
             sample
         })
+    }
+
+    /// The samples in new chunks of at most `per_chunk`: the first sample of each, and its description. A chunk has only one.
+    pub fn groups(&self, per_chunk: u32) -> Vec<(u32, u32)> {
+        let per_chunk = per_chunk.max(self.count() >> 20).max(1);
+        let mut runs: Vec<(u32, u32, u32)> = Vec::new();
+        for (i, chunk) in self.chunks.iter().enumerate() {
+            let next = self.chunks.get(i + 1).map_or(self.count(), |next| next.first_sample);
+            match runs.last_mut() {
+                Some((_, end, description)) if *description == chunk.description => *end = next,
+                _ => runs.push((chunk.first_sample, next, chunk.description)),
+            }
+        }
+        let split = |(from, to, description): (u32, u32, u32)| {
+            (from..to).step_by(per_chunk as usize).map(move |first| (first, description))
+        };
+        runs.into_iter().flat_map(split).collect()
+    }
+
+    /// The descriptions that are really used.
+    pub fn descriptions(&self) -> Vec<u32> {
+        let mut all: Vec<u32> = self.chunks.iter().map(|c| c.description).collect();
+        all.sort_unstable();
+        all.dedup();
+        all
     }
 
     /// Bytes of all samples together.
@@ -237,10 +268,12 @@ fn read_chunks(stbl: &Node, samples: u32) -> Result<Vec<Chunk>> {
     let entries = stsc.count(12)?;
     let mut runs = Vec::with_capacity(entries);
     for _ in 0..entries {
-        let (first, per_chunk) = (stsc.u32()?, stsc.u32()?);
-        stsc.u32()?;
-        runs.push((first, per_chunk));
+        runs.push((stsc.u32()?, stsc.u32()?, stsc.u32()?));
     }
+    let described = stbl
+        .child(b"stsd")
+        .and_then(|n| n.bytes().get(4..8))
+        .map_or(1, |b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]));
     if runs.windows(2).any(|w| w[0].0 >= w[1].0) || (count > 0 && runs.first().is_none_or(|r| r.0 != 1)) {
         return Err(Error::damaged("the chunks are not in order"));
     }
@@ -255,7 +288,9 @@ fn read_chunks(stbl: &Node, samples: u32) -> Result<Vec<Chunk>> {
         }
         // Some programs count more samples in the chunks than they have sizes for: the sizes decide.
         if sample < samples {
-            chunks.push(Chunk { first_sample: sample, offset });
+            // a description that does not exist: every program takes the first one then
+            let description = Some(runs[run].2).filter(|d| (1..=described).contains(d)).unwrap_or(1);
+            chunks.push(Chunk { first_sample: sample, offset, description });
         }
         sample = sample.saturating_add(runs[run].1);
     }
@@ -321,14 +356,25 @@ fn read_chapter_tracks(trak: &Node) -> Result<Vec<u32>> {
 }
 
 /// What the audio track holds.
-pub fn read_codec(trak: &Node) -> Result<Codec> {
+pub fn read_codec(trak: &Node, track: &Track) -> Result<Codec> {
+    let used = track.descriptions().into_iter().map(|d| read_description(trak, d));
+    let mut codecs = used.collect::<Result<Vec<_>>>()?;
+    // Parts of different origin put together without encoding them anew
+    if codecs.windows(2).any(|pair| pair[0] != pair[1]) {
+        return Ok(Codec::Other("MP4 with several kinds of sound".into()));
+    }
+    codecs.pop().ok_or_else(|| Error::damaged("a track without a format"))
+}
+
+/// `number` counts from 1 on.
+fn read_description(trak: &Node, number: u32) -> Result<Codec> {
     let stsd = trak.path(&[b"mdia", b"minf", b"stbl", b"stsd"]);
     let mut reader = Reader(stsd.ok_or_else(|| Error::damaged("a track without a format"))?.bytes());
     reader.version()?;
     reader.u32()?;
     let entry = parse_nodes(reader.0, 0)?
         .into_iter()
-        .next()
+        .nth(number.saturating_sub(1) as usize)
         .ok_or_else(|| Error::damaged("a track without a format"))?;
     let kind = entry.kind;
     let mut reader = Reader(entry.bytes());

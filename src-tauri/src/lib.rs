@@ -32,6 +32,40 @@ fn context() -> tauri::Context {
     context
 }
 
+/// Is no other program working with the same data? Usually a second start only wakes up the first (single instance), but not if
+/// one of them runs as administrator, and not on a Linux without a session bus. Unfinished files may be the other one's then.
+fn only_one(app: &tauri::App) -> tauri::Result<bool> {
+    let folder = app.path().app_data_dir()?;
+    std::fs::create_dir_all(&folder)?;
+    let (file, alone) = lock_file(&folder.join("running.lock"));
+    // held until this program ends
+    app.manage(Running(file));
+    Ok(alone)
+}
+
+struct Running(#[allow(dead_code)] Option<std::fs::File>);
+
+/// `false`: another program holds it. Where files cannot be locked (some network drives), the single instance has to do.
+fn lock_file(path: &std::path::Path) -> (Option<std::fs::File>, bool) {
+    // Not only for appending: Windows refuses to lock such a file.
+    let file = match std::fs::File::options().create(true).write(true).truncate(false).open(path) {
+        Ok(file) => file,
+        Err(e) => {
+            log::warn!("{}: {e}", path.display());
+            return (None, true);
+        }
+    };
+    let alone = match file.try_lock() {
+        Ok(()) => true,
+        Err(std::fs::TryLockError::WouldBlock) => false,
+        Err(std::fs::TryLockError::Error(e)) => {
+            log::warn!("{}: {e}", path.display());
+            true
+        }
+    };
+    (Some(file), alone)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     hardening::harden_process();
@@ -93,12 +127,15 @@ pub fn run() {
         })
         .setup(|app| {
             system::watch(app.handle());
-            let arguments: Vec<_> = std::env::args().collect();
+            // not args(): on Linux a file name is not always text
+            let arguments: Vec<_> = std::env::args_os().collect();
             let folder = std::env::current_dir().unwrap_or_default();
             app.state::<Library>().wait_for_interface(library::files_in_arguments(&arguments, &folder));
             // what an earlier run has left behind when it was ended by force
             let unfinished = commands::unfinished(app.handle())?;
-            std::thread::spawn(move || unfinished.clean_up());
+            if only_one(app)? {
+                std::thread::spawn(move || unfinished.clean_up());
+            }
             updates::start(app.handle());
             #[cfg(feature = "tray")]
             {
@@ -122,7 +159,7 @@ pub fn run() {
             commands::open_books,
             commands::books,
             commands::close_book,
-            commands::take_launch_files,
+            commands::open_launch_files,
             commands::choose_picture,
             commands::drop_picture,
             commands::outlook,
@@ -137,6 +174,7 @@ pub fn run() {
             commands::update_policy,
             commands::set_update_policy,
             commands::check_for_update,
+            commands::load_update,
             commands::install_update,
             background::ui_ready,
             background::ui_session,
@@ -162,4 +200,18 @@ pub fn run() {
             let _ = app;
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn only_one_program_at_a_time() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("running.lock");
+        let first = super::lock_file(&path);
+        assert!(first.1);
+        assert!(!super::lock_file(&path).1);
+        drop(first);
+        assert!(super::lock_file(&path).1);
+    }
 }

@@ -8,17 +8,17 @@ import { useRouter } from 'vue-router'
 import AppMenu from '@/components/AppMenu.vue'
 import BookList from '@/components/BookList.vue'
 import ColorModeSwitch from '@/components/ColorModeSwitch.vue'
-import { useConfirm } from '@/composables/useConfirm'
 import { useErrorToast } from '@/composables/useErrorToast'
+import { useLockedToast } from '@/composables/useLockedToast'
+import { useMayLeave } from '@/composables/useMayLeave'
 import { useOpenBooks } from '@/composables/useOpenBooks'
 import { useSystemState } from '@/composables/useSystemState'
 import { useUiHold } from '@/composables/useUiHold'
 import { useUpdates } from '@/composables/useUpdates'
 import { useZoom } from '@/composables/useZoom'
-import { rememberView, startBackgroundEvents } from '@/lib/background'
-import { api } from '@/lib/ipc'
+import { lastView, rememberView, startBackgroundEvents } from '@/lib/background'
 import { modKey } from '@/lib/platform'
-import { useBooksStore } from '@/stores/books'
+import { unsaved, useBooksStore } from '@/stores/books'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -28,7 +28,8 @@ const books = useBooksStore()
 const updates = useUpdates()
 const { openPaths, choose } = useOpenBooks()
 const showError = useErrorToast()
-const confirm = useConfirm()
+const showLocked = useLockedToast()
+const mayLeave = useMayLeave()
 
 async function chooseBooks() {
   await router.push('/')
@@ -50,10 +51,10 @@ defineShortcuts({
   meta_0: { usingInput: true, handler: () => zoom.reset() },
 })
 
-// A book being saved reports its progress to this interface, "save all" is run by it: leave it alone. What was
-// typed but not saved: freeze it, but do not unload it.
-useUiHold(() => books.busy, 'running')
-useUiHold(() => books.unsaved.length > 0)
+// A book being saved reports its progress to this interface, "save all" and "install and restart" are run by it: leave it alone. What was
+// typed or chosen, and how the last saving ended, exists only here: freeze it, but do not unload it.
+useUiHold(() => books.busy || updates.installing.value, 'running')
+useUiHold(() => books.entries.some((e) => e.sound || e.saved || e.failure || unsaved(e)))
 
 // The interface is unloaded while nobody looks (minimized for long) and rebuilt when opened.
 // Remember the view; replay events Rust queued meanwhile (`handlers`); re-read live data after a
@@ -67,7 +68,7 @@ const PICTURE = /\.(jpe?g|png|webp)$/i
 async function drop(paths: string[]) {
   const picture = paths.find((path) => PICTURE.test(path))
   try {
-    if (picture && books.current) await books.choosePicture(books.current, picture)
+    if (picture && books.current && !(await books.choosePicture(books.current, picture))) showLocked()
   } catch (error) {
     showError(error)
   }
@@ -78,28 +79,12 @@ async function drop(paths: string[]) {
   }
 }
 
-/** Closing the window would end a running job and lose what was typed. */
-async function mayClose() {
-  if (books.busy) {
-    return confirm({ title: t('quit.busyTitle'), description: t('quit.busyText'), confirmLabel: t('quit.quit'), danger: true })
-  }
-  if (books.unsaved.length) {
-    return confirm({
-      title: t('quit.unsavedTitle'),
-      description: t('quit.unsavedText', { n: books.unsaved.length }, books.unsaved.length),
-      confirmLabel: t('quit.discard'),
-      danger: true,
-    })
-  }
-  return true
-}
-
 let unlisten: (() => void)[] = []
 onMounted(async () => {
   if (!isTauri()) return
   try {
-    await books.restore()
-    const launched = async () => openPaths(await api.takeLaunchFiles())
+    await books.restore(lastView().book)
+    const launched = () => openPaths()
     unlisten = [
       ...(await startBackgroundEvents({ 'app://open': launched, 'app://update': updates.receive }, () => {
         void system.refresh()
@@ -111,7 +96,7 @@ onMounted(async () => {
       }),
       await getCurrentWindow().onCloseRequested(async (event) => {
         event.preventDefault()
-        if (await mayClose()) await getCurrentWindow().destroy()
+        if (await mayLeave()) await getCurrentWindow().destroy()
       }),
     ]
     await updates.refresh()

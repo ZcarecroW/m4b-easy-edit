@@ -60,8 +60,8 @@ export const api = {
   openBooks: (paths: string[]) => call<Opened[]>('open_books', { paths }),
   books: () => call<BookInfo[]>('books'),
   closeBook: (book: number) => call<void>('close_book', { book }),
-  /** Files the program was started with; each is given out once. */
-  takeLaunchFiles: () => call<string[]>('take_launch_files'),
+  /** Files the program was started with; each is opened once. */
+  openLaunchFiles: () => call<Opened[]>('open_launch_files'),
   choosePicture: (path: string) => call<number>('choose_picture', { path }),
   dropPicture: (picture: number) => call<void>('drop_picture', { picture }),
 
@@ -83,6 +83,8 @@ export const api = {
   updatePolicy: () => call<UpdatePolicy>('update_policy'),
   setUpdatePolicy: (policy: UpdatePolicy) => call<void>('set_update_policy', { policy }),
   checkForUpdate: () => call<UpdateState>('check_for_update'),
+  loadUpdate: () => call<void>('load_update'),
+  /** Ends the program, unless a book is being saved: then the update stays ready. */
   installUpdate: () => call<void>('install_update'),
 }
 

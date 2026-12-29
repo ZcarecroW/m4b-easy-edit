@@ -29,6 +29,8 @@ m4b = { path = "../crates/m4b" }
 cpal = "0.18"
 # replaced originals go to the recycle bin
 trash = "5.4"
+# is the chosen file the original under another name? (in the tree already, by walkdir)
+same-file = "1.0.6"
 tauri = { version = "2.13.1", features = [] }
 tauri-plugin-clipboard-manager = "2.5"
 tauri-plugin-dialog = "2.9"

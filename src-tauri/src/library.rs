@@ -3,6 +3,7 @@
 //! They live here and not in the interface: that one is unloaded while nobody looks at it.
 
 use std::collections::{BTreeMap, HashMap};
+use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -141,20 +142,31 @@ pub struct SoundSettings {
 }
 
 impl SoundSettings {
-    /// For a certain recording: a level means other bitrates in mono than in stereo.
+    /// For a certain recording: a level means other bitrates in mono than in stereo. Settings are also the suggestion for the
+    /// next book and are given to all of them at once. What a book cannot have is replaced by what comes closest.
     pub fn plan(&self, sound: &Sound) -> AppResult<Plan> {
         let format = Format::from(self.format);
         let channels = self.channels.unwrap_or(sound.channels).clamp(1, 2);
-        let kbits = self.level.map_or(self.kbits, |level| steps(format, channels)[usize::from(level.min(3))]);
-        let settings = Settings {
-            format,
-            kbits,
-            channels: Some(channels),
-            sample_rate: self.sample_rate,
-            loudness: self.loudness,
-        };
-        Ok(settings.plan(sound)?)
+        let wanted =
+            self.level.map_or(self.kbits, |level| steps(format, channels)[usize::from(level.min(3))]);
+        let kbits = possible(format, sound.sample_rate, channels, wanted);
+        let settings =
+            Settings { format, kbits, channels: Some(channels), sample_rate: None, loudness: self.loudness };
+        let plan = settings.plan(sound)?;
+        match self.sample_rate {
+            Some(rate) if sample_rates(plan.format, sound.sample_rate, channels, kbits).contains(&rate) => {
+                Ok(Plan { sample_rate: rate, ..plan })
+            }
+            _ => Ok(plan),
+        }
     }
+}
+
+/// The largest bitrate that is not above the wanted one, or the smallest there is.
+fn possible(format: Format, sample_rate: u32, channels: u16, wanted: u32) -> u32 {
+    let offered = bitrates(format, sample_rate, channels);
+    let fitting = offered.iter().rev().find(|kbits| **kbits <= wanted);
+    fitting.or(offered.first()).copied().unwrap_or(wanted)
 }
 
 /// What certain settings mean for a certain book, and what else could be chosen.
@@ -244,7 +256,8 @@ impl OpenBook {
             channels: plan.channels,
             sample_rate: plan.sample_rate,
             bytes: (plan.bytes(source.sound.seconds()) + rest.min(20 << 20)) as f64,
-            steps: steps(plan.format, plan.channels),
+            steps: steps(plan.format, plan.channels)
+                .map(|k| possible(plan.format, original, plan.channels, k)),
             bitrates: bitrates(plan.format, original, plan.channels),
             sample_rates: sample_rates(plan.format, original, plan.channels, plan.kbits),
         })
@@ -384,8 +397,9 @@ pub fn files_in(paths: &[PathBuf]) -> Vec<PathBuf> {
 }
 
 /// Audiobooks in a command line ("Open with", files dropped on the program).
-pub fn files_in_arguments(arguments: &[String], folder: &Path) -> Vec<PathBuf> {
-    let paths = arguments.iter().skip(1).filter(|a| !a.starts_with("--")).map(|a| folder.join(a));
+pub fn files_in_arguments<A: AsRef<OsStr>>(arguments: &[A], folder: &Path) -> Vec<PathBuf> {
+    let arguments = arguments.iter().skip(1).map(AsRef::as_ref);
+    let paths = arguments.filter(|a| !a.as_encoded_bytes().starts_with(b"--")).map(|a| folder.join(a));
     paths.filter(|p| p.is_dir() || (p.is_file() && is_audiobook(p))).collect()
 }
 
@@ -428,6 +442,17 @@ mod tests {
         assert_eq!(names, ["a.m4b", "b.M4B", "c.m4a"]);
         let arguments = ["app.exe", "--autostart", "a.m4b", "notes.txt", "missing.m4b"].map(String::from);
         assert_eq!(files_in_arguments(&arguments, folder.path()), [folder.path().join("a.m4b")]);
+        // Linux: names are bytes, not always text
+        #[cfg(target_os = "linux")]
+        {
+            use std::os::unix::ffi::OsStrExt;
+            let odd = OsStr::from_bytes(b"B\xfccher.m4b");
+            std::fs::write(folder.path().join(odd), "").unwrap();
+            assert_eq!(
+                files_in_arguments(&[OsStr::new("app"), odd], folder.path()),
+                [folder.path().join(odd)]
+            );
+        }
     }
 
     #[test]
@@ -461,8 +486,45 @@ mod tests {
         settings = SoundSettings { level: Some(1), ..settings };
         assert_eq!(book.outlook(settings).unwrap().kbits, 48);
         assert_eq!(book.outlook(SoundSettings { channels: Some(1), ..settings }).unwrap().kbits, 32);
+        // What the book cannot have becomes what comes closest: these may be the settings of another book.
         settings.level = None;
-        settings.kbits = 7;
-        assert_eq!(book.outlook(settings).unwrap_err().kind(), crate::error::AppErrorKind::InvalidInput);
+        for (kbits, channels, sample_rate, becomes) in [
+            (7, 2, None, (16, 44_100)),
+            (128, 1, None, (64, 44_100)),
+            (100, 2, Some(48_000), (96, 44_100)),
+            (64, 2, Some(32_000), (64, 32_000)),
+        ] {
+            let outlook = book
+                .outlook(SoundSettings { kbits, channels: Some(channels), sample_rate, ..settings })
+                .unwrap();
+            assert_eq!((outlook.kbits, outlook.sample_rate), becomes);
+        }
+    }
+
+    #[test]
+    fn every_level_works_with_every_recording() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("a.m4b");
+        make(&path, &Recipe { seconds: 2.0, ..Recipe::default() }).unwrap();
+        let some = Book::open(&path).unwrap().sound.unwrap();
+        for sample_rate in [8_000, 11_025, 12_000, 16_000, 22_050, 24_000, 32_000, 44_100, 48_000, 96_000] {
+            for channels in [1, 2] {
+                let mut sound = some.clone();
+                (sound.sample_rate, sound.channels) = (sample_rate, channels);
+                for format in [SoundFormat::AacLc, SoundFormat::HeAac, SoundFormat::XheAac] {
+                    for level in 0..4 {
+                        let settings = SoundSettings {
+                            format,
+                            level: Some(level),
+                            kbits: 48,
+                            channels: None,
+                            sample_rate: None,
+                            loudness: None,
+                        };
+                        assert!(settings.plan(&sound).is_ok(), "{sample_rate} {channels} {settings:?}");
+                    }
+                }
+            }
+        }
     }
 }

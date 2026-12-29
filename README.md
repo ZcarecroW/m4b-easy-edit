@@ -57,7 +57,7 @@ To be sure where a file comes from: GitHub builds it from the source you see her
 ### Updates
 
 "Check for updates" in the menu, or by itself: at the start, every 6 hours, daily, weekly or never, as you set it. The app can also load and install updates
-without asking; then it does so when you close it. Every update is checked against a key that is not on GitHub.
+without asking; then it does so when you close it (not with `.deb` and `.rpm`: there your system asks for the password). Every update is checked against a key that is not on GitHub.
 
 ## Build
 

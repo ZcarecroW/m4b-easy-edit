@@ -3,7 +3,8 @@
 use std::io::Cursor;
 
 use image::codecs::jpeg::JpegEncoder;
-use image::{ImageFormat, ImageReader, Limits};
+use image::metadata::Orientation;
+use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader, Limits};
 
 use crate::error::{Error, Result};
 use crate::tags::Cover;
@@ -26,10 +27,18 @@ impl Cover {
         limits.max_image_width = Some(20_000);
         limits.max_image_height = Some(20_000);
         limits.max_alloc = Some(512 << 20);
-        reader.limits(limits);
-        let picture = reader.decode().map_err(|e| unusable(&e))?;
+        reader.limits(limits.clone());
+        let mut decoder = reader.into_decoder().map_err(|e| unusable(&e))?;
+        limits.reserve(decoder.total_bytes()).map_err(|e| unusable(&e))?;
+        decoder.set_limits(limits).map_err(|e| unusable(&e))?;
+        // A phone notes how it was held instead of turning the picture. Players do not look at that note.
+        let turned = decoder.orientation().unwrap_or(Orientation::NoTransforms);
+        let mut picture = DynamicImage::from_decoder(decoder).map_err(|e| unusable(&e))?;
+        picture.apply_orientation(turned);
 
-        let fine = data.len() <= FINE_BYTES && picture.width().max(picture.height()) <= FINE_PIXELS;
+        let fine = data.len() <= FINE_BYTES
+            && picture.width().max(picture.height()) <= FINE_PIXELS
+            && turned == Orientation::NoTransforms;
         match format {
             ImageFormat::Jpeg if fine => return Ok(Self { mime: "image/jpeg", data }),
             ImageFormat::Png if fine => return Ok(Self { mime: "image/png", data }),
@@ -50,7 +59,7 @@ impl Cover {
 
 #[cfg(test)]
 mod tests {
-    use image::{DynamicImage, RgbImage};
+    use image::RgbImage;
 
     use super::*;
 
@@ -76,6 +85,23 @@ mod tests {
             assert_eq!(cover.mime, "image/jpeg");
             let size = image::load_from_memory(&cover.data).unwrap();
             assert!([(60, 40), (2000, 1000)].contains(&(size.width(), size.height())));
+        }
+    }
+
+    #[test]
+    fn a_photo_taken_upright_stands_upright() {
+        let exif = [
+            &[0xff, 0xe1, 0, 34][..],
+            b"Exif\0\0MM\0*\0\0\0\x08\0\x01",
+            // the note about the orientation: a quarter to the right
+            &[0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0],
+        ]
+        .concat();
+        for (width, height, becomes) in [(3200, 1600, (1000, 2000)), (60, 40, (40, 60))] {
+            let mut photo = picture(width, height, ImageFormat::Jpeg);
+            photo.splice(2..2, exif.clone());
+            let cover = image::load_from_memory(&Cover::from_picture(photo).unwrap().data).unwrap();
+            assert_eq!((cover.width(), cover.height()), becomes);
         }
     }
 

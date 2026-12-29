@@ -2,7 +2,8 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SaveRequest } from '@/bindings/SaveRequest'
 import { useBooksStore } from '@/stores/books'
-import { bookInfo, mockRust, savedAs } from '@/test/books'
+import type { SoundSettings } from '@/bindings/SoundSettings'
+import { bookInfo, mockRust, outlookFor, savedAs } from '@/test/books'
 import { byTestId, show, text } from '@/test/mount'
 import BookPage from './BookPage.vue'
 
@@ -74,6 +75,66 @@ describe('BookPage', () => {
     expect(byTestId('format')).toBeNull()
     await tab('Details')
     expect(byTestId('details')).not.toBeNull()
+    page.unmount()
+  })
+
+  it('Ctrl+S takes over the start of a chapter that is still being typed', async () => {
+    const { log, page } = await opened()
+    await tab('Chapters')
+    const field = document.querySelectorAll<HTMLInputElement>('[data-testid="chapter-start"] input, input[data-testid="chapter-start"]')[1]!
+    field.focus()
+    field.value = '0:00:03'
+    // what a browser does when the caret leaves a field with new text
+    field.addEventListener('blur', () => field.dispatchEvent(new Event('change', { bubbles: true })), { once: true })
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true }))
+    await vi.waitFor(() => expect(log.some((l) => l.cmd === 'save_book')).toBe(true))
+    const request = log.find((l) => l.cmd === 'save_book')!.args.request as SaveRequest
+    expect(request.chapters!.map((c) => c.startMs)).toEqual([0, 3000, 3_000_000])
+    page.unmount()
+  })
+
+  it('says "save" and not "convert" when the sound of all books stays', async () => {
+    const { page, books } = await opened({}, bookInfo(1), bookInfo(2))
+    for (const entry of books.entries) entry.details.title = 'New'
+    await flushPromises()
+    expect(text('save-all')).toBe('Save all 2')
+    radio('AAC-LC').click()
+    await vi.waitFor(() => expect(text('save-all')).toBe('Convert all 2'))
+    page.unmount()
+  })
+
+  it('takes what comes closest to the settings of another book, and shows it', async () => {
+    const { log, page, books } = await opened({
+      outlook: ({ settings }) => ({ ...outlookFor(settings as SoundSettings), kbits: 64, sampleRates: [44_100] }),
+    })
+    books.current!.sound = { format: 'heAac', level: null, kbits: 128, channels: null, sampleRate: 48_000, loudness: null }
+    await vi.waitFor(() => expect(text('outlook')).toContain('64 kbit/s'))
+    byTestId('save')!.click()
+    await vi.waitFor(() => expect(byTestId('saved')).not.toBeNull())
+    // looking at it again changes nothing: it is still saved, and still the suggestion for the next book
+    const { sound } = log.find((l) => l.cmd === 'save_book')!.args.request as SaveRequest
+    expect([sound, books.current!.sound]).toEqual([books.current!.sound, { format: 'heAac', level: null, kbits: 128, channels: null, sampleRate: 48_000, loudness: null }])
+    page.unmount()
+  })
+
+  it('plays the version that is chosen, also when it is changed during the preparation', async () => {
+    let say: (state: unknown) => void = () => {}
+    const { log, page } = await opened({
+      listen: (args) => {
+        const { id } = args.onState as { id: number }
+        const internals = (window as unknown as { __TAURI_INTERNALS__: { runCallback: (id: number, data: unknown) => void } }).__TAURI_INTERNALS__
+        say = (message) => internals.runCallback(id, { index: 0, message })
+        return new Promise(() => {})
+      },
+    })
+    radio('AAC-LC').click()
+    await vi.waitFor(() => expect(text('outlook')).toBeTruthy())
+    byTestId('listen')!.click()
+    await vi.waitFor(() => expect(log.some((l) => l.cmd === 'listen')).toBe(true))
+    await tab('Original')
+    expect(log.some((l) => l.cmd === 'listen_to')).toBe(false)
+    say({ playing: true, positionMs: 0 })
+    await vi.waitFor(() => expect(log.filter((l) => l.cmd === 'listen_to').map((l) => l.args.converted)).toEqual([false]))
     page.unmount()
   })
 

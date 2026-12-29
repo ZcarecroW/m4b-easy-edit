@@ -23,3 +23,15 @@ it('tells Rust when and how to look for updates', async () => {
   ])
   page.unmount()
 })
+
+it('does not promise what a package of the system cannot do', async () => {
+  mockRust({
+    update_policy: () => ({ atStart: true, everyHours: 24, install: false }),
+    app_info: () => ({ version: '1.0.0', os: 'linux', arch: 'x86_64', updatesItself: false }),
+  })
+  const page = show(SettingsPage)
+  await vi.waitFor(() => expect(byTestId('update-install')).not.toBeNull())
+  expect(byTestId<HTMLButtonElement>('update-install')!.disabled).toBe(true)
+  expect(document.body.textContent).toContain('Not possible with this package')
+  page.unmount()
+})

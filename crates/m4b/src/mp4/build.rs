@@ -36,16 +36,19 @@ pub fn stsz(sizes: &[u32]) -> Node {
     Node::full(b"stsz", 0, 0, &rest)
 }
 
-pub fn stsc(samples: usize, per_chunk: u32) -> Node {
-    let per_chunk = per_chunk.max(1);
-    let whole = samples as u32 / per_chunk;
-    let rest = samples as u32 % per_chunk;
-    let mut runs = Vec::new();
-    if whole > 0 {
-        runs.push([1, per_chunk, 1]);
-    }
-    if rest > 0 {
-        runs.push([whole + 1, rest, 1]);
+/// Chunks of the same size, all with the first description: the first sample of each, and the 1.
+pub fn even_chunks(samples: u32, per_chunk: u32) -> Vec<(u32, u32)> {
+    (0..samples).step_by(per_chunk.max(1) as usize).map(|first| (first, 1)).collect()
+}
+
+/// `chunks`: the first sample of each, and which description it has.
+pub fn stsc(chunks: &[(u32, u32)], samples: u32) -> Node {
+    let mut runs: Vec<[u32; 3]> = Vec::new();
+    for (i, (first, description)) in chunks.iter().enumerate() {
+        let count = chunks.get(i + 1).map_or(samples, |next| next.0) - first;
+        if runs.last().is_none_or(|run| run[1..] != [count, *description]) {
+            runs.push([i as u32 + 1, count, *description]);
+        }
     }
     Node::full(b"stsc", 0, 0, &table(runs.len(), runs.concat()))
 }
@@ -170,7 +173,8 @@ pub fn sample_table(table: &Table, offsets: &[u64], wide: bool) -> Vec<Node> {
     if let Some(sync) = table.sync {
         nodes.push(stss(sync));
     }
-    nodes.push(stsc(table.sizes.len(), table.per_chunk));
+    let samples = table.sizes.len() as u32;
+    nodes.push(stsc(&even_chunks(samples, table.per_chunk), samples));
     nodes.push(stsz(table.sizes));
     nodes.push(chunk_offsets(offsets, wide));
     nodes

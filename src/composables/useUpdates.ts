@@ -4,8 +4,10 @@ import { useI18n } from 'vue-i18n'
 import type { UpdateState } from '@/bindings/UpdateState'
 import { useConfirm } from '@/composables/useConfirm'
 import { useErrorToast } from '@/composables/useErrorToast'
+import { useMayLeave } from '@/composables/useMayLeave'
 import { useSystemState } from '@/composables/useSystemState'
 import { api } from '@/lib/ipc'
+import { useBooksStore } from '@/stores/books'
 
 /**
  * Updates of the app. Looking for them, loading and installing happens in Rust (src-tauri/src/updates.rs), also while
@@ -17,10 +19,13 @@ export const useUpdates = createSharedComposable(() => {
   const showError = useErrorToast()
   const confirm = useConfirm()
   const system = useSystemState()
+  const books = useBooksStore()
+  const mayLeave = useMayLeave()
 
   const state = shallowRef<UpdateState>({ state: 'idle' })
   /** The dialog with the news of the version. */
   const open = ref(false)
+  const installing = ref(false)
   let announced = ''
 
   const version = computed(() => ('version' in state.value ? state.value.version : null))
@@ -60,7 +65,13 @@ export const useUpdates = createSharedComposable(() => {
     }
   }
 
+  /**
+   * Loading can take minutes, and people go on working: whether the app may end now is asked after it. While a book is being
+   * saved nothing happens - the update is then installed when the app is closed.
+   */
   async function install() {
+    if (installing.value) return
+    installing.value = true
     try {
       const { metered } = await system.refresh()
       if (
@@ -69,11 +80,15 @@ export const useUpdates = createSharedComposable(() => {
         !(await confirm({ title: t('settings.meteredTitle'), description: t('settings.meteredText'), confirmLabel: t('settings.meteredOk') }))
       )
         return
+      await api.loadUpdate()
+      if (books.busy || !(await mayLeave())) return
       await api.installUpdate()
     } catch (error) {
       showError(error)
+    } finally {
+      installing.value = false
     }
   }
 
-  return { state, version, waiting, open, receive, refresh, check, install }
+  return { state, version, waiting, open, installing, receive, refresh, check, install }
 })

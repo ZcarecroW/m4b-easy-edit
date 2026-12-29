@@ -12,6 +12,10 @@ damaged: number, replaced: boolean,
  */
 notReplaced: AppErrorKind | null, 
 /**
+ * The chosen name was not possible, for this reason: the new book has another one.
+ */
+otherName: AppErrorKind | null, 
+/**
  * The original could not go to the recycle bin and is still there, under this name.
  */
 originalKept: string | null, 

@@ -70,7 +70,8 @@ const rates = computed(() => [
   ...(outlook.value?.sampleRates ?? []).map((value) => ({ value, label: formatRate(value, locale.value) })),
 ])
 const rate = computed({
-  get: () => entry.sound?.sampleRate ?? 0,
+  // one this book cannot have counts as "automatic"
+  get: () => (outlook.value?.sampleRates.includes(entry.sound?.sampleRate ?? 0) ? entry.sound!.sampleRate! : 0),
   set: (value) => {
     if (entry.sound) entry.sound.sampleRate = value || null
   },

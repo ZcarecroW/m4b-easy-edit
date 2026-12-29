@@ -2,7 +2,7 @@
 // Always at the bottom: what will happen, where it goes, and the one button that does it.
 import type { DropdownMenuItem } from '@nuxt/ui'
 import { revealItemInDir } from '@tauri-apps/plugin-opener'
-import { computed } from 'vue'
+import { computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useErrorToast } from '@/composables/useErrorToast'
 import { useOutlook } from '@/composables/useOutlook'
@@ -35,7 +35,6 @@ const summary = computed(() => {
   return parts.length ? t('save.changed', { what: parts.join(', ') }) : t('save.nothing')
 })
 
-
 /** Calculated anew with every step forward. */
 const rest = computed(() => {
   const work = entry.work
@@ -58,6 +57,7 @@ const notes = computed(() => {
     saved.damaged > 0 && t('save.damaged', { n: saved.damaged }, saved.damaged),
     saved.notReplaced === 'damaged' && t('save.notReplacedDamaged'),
     saved.notReplaced && saved.notReplaced !== 'damaged' && t('save.notReplaced', { reason: t(`errors.${saved.notReplaced}`) }),
+    saved.otherName && t('save.otherName', { reason: t(`errors.${saved.otherName}`) }),
     saved.originalKept && t('save.originalKept', { path: saved.originalKept }),
   ].filter(Boolean) as string[]
 })
@@ -71,8 +71,18 @@ const more = computed<DropdownMenuItem[]>(() => [
   { label: t('save.discard'), icon: 'nucleo:undo', disabled: !edited(entry), onSelect: () => books.reset(entry) },
 ])
 
-function save() {
-  if (ready.value && !books.busy) void saving.save(entry).catch(showError)
+const allLabel = computed(() => (all.value.some((e) => e.sound) || entry.sound ? 'save.all' : 'save.allSave'))
+
+async function save() {
+  if (books.busy) return
+  // With Ctrl+S the caret is still in a field, and some take over their text only when it leaves (start of a chapter).
+  const field = document.activeElement
+  if (field instanceof HTMLInputElement) {
+    field.blur()
+    await nextTick()
+    if (!ready.value) field.focus()
+  }
+  if (ready.value) await saving.save(entry).catch(showError)
 }
 defineShortcuts({ meta_s: { usingInput: true, handler: save } })
 </script>
@@ -108,7 +118,7 @@ defineShortcuts({ meta_s: { usingInput: true, handler: save } })
       <UButton v-if="books.busy" color="neutral" variant="outline" :label="t('confirm.cancel')" data-testid="cancel" @click="books.cancel" />
       <template v-else>
         <USelect v-model="settings.saveMode" :items="modes" :aria-label="t('save.where')" class="w-48 shrink-0" data-testid="save-mode" />
-        <UButton v-if="ready && all.some((e) => e !== entry)" color="neutral" variant="outline" :label="t('save.all', { n: all.length }, all.length)" data-testid="save-all" @click="saving.saveAll(entry)" />
+        <UButton v-if="ready && all.some((e) => e !== entry)" color="neutral" variant="outline" :label="t(allLabel, { n: all.length }, all.length)" data-testid="save-all" @click="saving.saveAll(entry)" />
         <UFieldGroup>
           <UTooltip :text="t('save.save')" :kbds="[modKey(), 'S']">
             <UButton icon="nucleo:floppy-disk" :label="entry.sound ? t('save.convert') : t('save.save')" :disabled="!ready" data-testid="save" @click="save" />

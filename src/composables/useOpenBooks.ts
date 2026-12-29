@@ -10,7 +10,8 @@ export function useOpenBooks() {
   const toast = useToast()
   const showError = useErrorToast()
 
-  async function openPaths(paths: string[]) {
+  /** Without paths: the files the program was started with. */
+  async function openPaths(paths?: string[]) {
     try {
       await books.open(paths)
     } catch (error) {

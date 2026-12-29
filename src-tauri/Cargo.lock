@@ -2336,6 +2336,7 @@ dependencies = [
  "log",
  "m4b",
  "objc2-foundation",
+ "same-file",
  "serde",
  "serde_json",
  "tauri",

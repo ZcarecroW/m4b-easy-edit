@@ -36,7 +36,7 @@ export function outlookFor(settings: SoundSettings): Outlook {
 }
 
 export function savedAs(request: SaveRequest, changes: Partial<Saved> = {}): Saved {
-  return { path: 'C:\\Books\\neu.m4b', fileName: 'neu.m4b', bytes: 1_000_000, damaged: 0, replaced: request.target.kind === 'replace', notReplaced: null, originalKept: null, book: null, ...changes }
+  return { path: 'C:\\Books\\neu.m4b', fileName: 'neu.m4b', bytes: 1_000_000, damaged: 0, replaced: request.target.kind === 'replace', notReplaced: null, otherName: null, originalKept: null, book: null, ...changes }
 }
 
 type Answer = (args: Record<string, unknown>) => unknown
@@ -51,8 +51,9 @@ export function mockRust(answers: Record<string, Answer> = {}) {
     if (answers[cmd]) return answers[cmd](values)
     if (cmd === 'outlook') return outlookFor(values.settings as SoundSettings)
     if (cmd === 'save_book') return savedAs(values.request as SaveRequest)
+    if (cmd === 'app_info') return { version: '1.0.0', os: 'windows', arch: 'x86_64', updatesItself: true }
     if (cmd === 'loudness') return { loudness: -27.3, gain: 9.3 }
-    if (cmd === 'books' || cmd === 'take_launch_files') return []
+    if (cmd === 'books' || cmd === 'open_launch_files') return []
     if (cmd === 'update_state') return { state: 'idle' }
     return undefined
   })

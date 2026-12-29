@@ -52,7 +52,7 @@ a limit for their size. The interface runs under a strict content security polic
 | | |
 |---|---|
 | `crates/fdk/tests` | encoders and decoder against each other, delays |
-| `crates/m4b/tests` | whole books: conversion, joints, all 769 combinations of settings, loudness, and FFmpeg as a judge from outside (`M4B_FFMPEG`) |
+| `crates/m4b/tests` | whole books: conversion, joints, all 769 combinations of settings, loudness, and FFmpeg as a judge from outside (`M4B_FFMPEG`); `strange` = files as other programs write them |
 | `src-tauri/src/**` | saving, replacing, opening, updates, player |
 | `src/**/*.test.ts` | the interface with a made-up Rust side |
 | `e2e/` | the real app with real files, accessibility, both colour modes, largest zoom |

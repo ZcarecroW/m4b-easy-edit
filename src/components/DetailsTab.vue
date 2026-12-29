@@ -5,12 +5,14 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BookCover from '@/components/BookCover.vue'
 import { useErrorToast } from '@/composables/useErrorToast'
+import { useLockedToast } from '@/composables/useLockedToast'
 import { type Entry, useBooksStore } from '@/stores/books'
 
 const { entry } = defineProps<{ entry: Entry }>()
 const { t } = useI18n()
 const books = useBooksStore()
 const showError = useErrorToast()
+const showLocked = useLockedToast()
 const picture = computed(() => books.picture(entry))
 const loading = ref(false)
 
@@ -19,7 +21,7 @@ async function choose() {
   if (typeof path !== 'string') return
   loading.value = true
   try {
-    await books.choosePicture(entry, path)
+    if (!(await books.choosePicture(entry, path))) showLocked()
   } catch (error) {
     showError(error)
   } finally {

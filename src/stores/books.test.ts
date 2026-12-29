@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { SaveRequest } from '@/bindings/SaveRequest'
 import { bookInfo, mockRust, savedAs } from '@/test/books'
+import { IpcError } from '@/lib/ipc'
 import { edited, outcome, pending, unsaved, useBooksStore } from './books'
 
 beforeEach(() => setActivePinia(createPinia()))
@@ -103,6 +104,88 @@ describe('books', () => {
     await all
     expect(log.filter((l) => l.cmd === 'save_book')).toHaveLength(1)
     expect(books.entries.map((e) => [e.failure, e.waiting, e.work])).toEqual([[null, false, null], [null, false, null]])
+  })
+
+  it('a book that cannot be saved like this does not stop the others', async () => {
+    const log = mockRust(opened(1, 2, 3))
+    const books = useBooksStore()
+    await books.open(['a'])
+    for (const entry of books.entries) entry.sound = { ...heAac }
+    await books.saveAll([...books.entries], async (entry) => {
+      if (entry.info.id === 2) throw new IpcError('invalidInput', 'no')
+      return { kind: 'beside', suffix: 'x' }
+    })
+    expect(log.filter((l) => l.cmd === 'save_book').map((l) => (l.args.request as SaveRequest).book)).toEqual([1, 3])
+    expect(books.entries.map((e) => outcome(e).failure?.kind ?? null)).toEqual([null, 'invalidInput', null])
+    expect(books.busy).toBe(false)
+  })
+
+  it('cancelling also counts while the name of the next file is asked for', async () => {
+    const log = mockRust(opened(1, 2))
+    const books = useBooksStore()
+    await books.open(['a'])
+    await books.saveAll([...books.entries], async () => {
+      books.cancel()
+      return { kind: 'replace' }
+    })
+    expect(log.some((l) => l.cmd === 'save_book')).toBe(false)
+  })
+
+  it('a picture cannot get into a book that is being saved', async () => {
+    let finish: () => void = () => {}
+    let arrive: () => void = () => {}
+    const log = mockRust({
+      ...opened(1),
+      save_book: (args) => new Promise((resolve) => (finish = () => resolve(savedAs(args.request as SaveRequest)))),
+      choose_picture: () => new Promise((resolve) => (arrive = () => resolve(12))),
+    })
+    const books = useBooksStore()
+    await books.open(['a'])
+    const entry = books.current!
+    // still being read when the saving begins
+    const early = books.choosePicture(entry, 'x.png')
+    entry.details.title = 'Neu'
+    const saving = books.save(entry, { kind: 'beside', suffix: 'x' })
+    arrive()
+    expect([await early, await books.choosePicture(entry, 'y.png')]).toEqual([false, false])
+    expect(log.filter((l) => l.cmd === 'drop_picture').map((l) => l.args.picture)).toEqual([12])
+    finish()
+    await saving
+    expect([entry.cover.kind, unsaved(entry)]).toEqual(['keep', false])
+  })
+
+  it('what is typed while the book is being saved is not taken for saved', async () => {
+    for (const kind of ['beside', 'replace'] as const) {
+      setActivePinia(createPinia())
+      let finish: () => void = () => {}
+      mockRust({
+        ...opened(1),
+        save_book: (args) =>
+          new Promise((resolve) => {
+            const book = kind === 'replace' ? bookInfo(1, { details: { ...bookInfo(1).details, title: 'Neu' } }) : null
+            finish = () => resolve(savedAs(args.request as SaveRequest, { book }))
+          }),
+      })
+      const books = useBooksStore()
+      await books.open(['a'])
+      const entry = books.current!
+      entry.details.title = 'Neu'
+      const saving = books.save(entry, kind === 'replace' ? { kind } : { kind, suffix: 'x' })
+      entry.chapters[1]!.startMs = 5000
+      finish()
+      await saving
+      expect([kind, entry.chapters[1]!.startMs, entry.details.title, unsaved(entry)]).toEqual([kind, 5000, 'Neu', true])
+    }
+  })
+
+  it('comes back to the book that was shown before', async () => {
+    mockRust({ books: () => [bookInfo(1), bookInfo(2)] })
+    const books = useBooksStore()
+    await books.restore(2)
+    expect(books.selected).toBe(2)
+    setActivePinia(createPinia())
+    await useBooksStore().restore(99)
+    expect(useBooksStore().selected).toBe(1)
   })
 
   it('pictures: a new one, none, and back', async () => {

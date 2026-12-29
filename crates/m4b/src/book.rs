@@ -60,6 +60,10 @@ impl Book {
         let read = traks.map(|(index, trak)| Track::read(trak, index, movie_timescale, about.len()));
         let (tracks, errors): (Vec<_>, Vec<_>) = read.partition(Result::is_ok);
         let tracks: Vec<Track> = tracks.into_iter().flatten().collect();
+        // Tracks may share some data, but a small file must not become a huge one when it is saved.
+        if tracks.iter().map(Track::bytes).sum::<u64>() / 2 > about.len() {
+            return Err(Error::damaged("the index claims more than the file has"));
+        }
         let sounds = || tracks.iter().enumerate().filter(|(_, t)| t.handler == *b"soun" && t.count() > 0);
         let Some((audio, track)) = sounds().find(|(_, t)| t.enabled).or_else(|| sounds().next()) else {
             // a damaged sound track is worse news than "no sound"
@@ -69,7 +73,7 @@ impl Book {
                 .unwrap_or(Error::NotAnAudiobook("it has no sound")));
         };
 
-        let codec = read_codec(&moov.children()[track.index])?;
+        let codec = read_codec(&moov.children()[track.index], track)?;
         let sound = match examine(&mut file, &codec, track) {
             Ok(sound) => Ok(sound),
             Err(Error::UnknownFormat(name)) => Err(Unusable::Unknown(name)),

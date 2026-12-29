@@ -39,12 +39,18 @@ compare such a file with one made in a single run (`tests/joints.rs`).
 - A new book is written completely to a hidden file, opened again, checked, and only then gets its name.
 - Replacing: the original is renamed, the new file takes its place, then the original goes to the recycle bin. Where there is none (network drives), it stays under
   its new name and the app says so. If any step fails, everything is as before.
+- Whether a chosen file is the original is asked of the system (number of the file), not of the name: other capital letters or a link are enough to fool a
+  comparison of names. A link stays a link, the file it leads to is replaced.
+- On Linux the new book gets the rights and the group of the original, so that a media server can still read it. If the group cannot be set, the new one gets
+  no more than everybody.
 - If a part of the original is damaged, the new file is silent there, the app says so, and the original is not replaced.
 
 ## 7. The sound stays as it is until a format is chosen
 
 Whoever only wants to correct a title must not get a converted book. So "leave as it is" is always the first choice, and details and chapters are changed without
 touching a single packet of sound.
+
+Settings that a book cannot have (they may come from the last book, or are given to all books at once) become what comes closest. The app shows what that is.
 
 ## 8. Usual volume means −18 LUFS
 
@@ -55,7 +61,8 @@ still leaves room for loud voices.
 
 The user decides when the app looks for updates and whether it may install them by itself. That runs in Rust, because the interface is asleep while the window
 is minimized. Updates are signed with a key that exists only on the owner's PC: not even somebody who takes over the GitHub account can send one
-(`scripts/release-sign.mjs`). An update that may install itself does so when the app is closed, never in the middle of work.
+(`scripts/release-sign.mjs`, which signs only what GitHub has built from the commit the tag has on that PC). An update that may install itself does so when the app is closed, never in the middle of work. "Install and restart" waits for a book that
+is being saved, too, and asks before unsaved changes are lost.
 
 ## 10. Nothing is taken over
 
@@ -65,4 +72,5 @@ not start with the system: it has nothing to do there.
 ## 11. Damaged files are normal
 
 Audiobooks come from everywhere. Every length in a file is checked before it is used, a decoder that panics costs one packet and not the program (therefore
-`panic = "unwind"`), and more than 5 % of damaged packets is an error instead of a bad book.
+`panic = "unwind"`), and more than 5 % of damaged packets is an error instead of a bad book. One broken detail costs only this detail: the list is repaired before the library
+gets it (`tags.rs`). Books joined from parts with different sound descriptions keep them, but cannot be converted.

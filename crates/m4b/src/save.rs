@@ -2,7 +2,7 @@
 
 use std::fs::File;
 use std::io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use tempfile::NamedTempFile;
 
@@ -45,18 +45,14 @@ pub struct Finished {
 impl Finished {
     /// Gives the file its name. With `overwrite` an existing file is replaced.
     pub fn name(self, target: &Path, overwrite: bool) -> Result<()> {
-        self.put(target, overwrite).map_err(|(_, e)| e)
+        self.try_name(target, overwrite).map_err(|(_, e)| e)
     }
 
-    /// Like [`Finished::name`] without overwriting; on failure the file comes back and can get another name.
+    /// Like [`Finished::name`], but on failure the file comes back and can get another name.
     #[allow(clippy::result_large_err)]
-    pub fn try_name(self, target: &Path) -> std::result::Result<(), (Self, Error)> {
-        self.put(target, false)
-    }
-
-    #[allow(clippy::result_large_err)]
-    fn put(self, target: &Path, overwrite: bool) -> std::result::Result<(), (Self, Error)> {
+    pub fn try_name(self, target: &Path, overwrite: bool) -> std::result::Result<(), (Self, Error)> {
         let Self { mut file, bytes, damaged } = self;
+        let target = &long(target);
         let mut wait = std::time::Duration::from_millis(20);
         loop {
             let result = if overwrite { file.persist(target) } else { file.persist_noclobber(target) };
@@ -75,6 +71,37 @@ impl Finished {
         }
     }
 }
+
+/// Windows refuses paths of 260 characters and more unless they are written in a special way. The standard library does
+/// that by itself, `tempfile` does not.
+#[cfg(windows)]
+fn long(path: &Path) -> PathBuf {
+    use std::ffi::OsString;
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+    use std::path::{Component, Prefix};
+    let Ok(full) = std::path::absolute(path) else { return path.to_owned() };
+    let Some(Component::Prefix(prefix)) = full.components().next() else { return full };
+    if full.as_os_str().encode_wide().count() < 200 {
+        return full;
+    }
+    let mut out = OsString::from(r"\\?\");
+    match prefix.kind() {
+        Prefix::Disk(_) => out.push(&full),
+        Prefix::UNC(..) => {
+            let behind: Vec<u16> = full.as_os_str().encode_wide().skip(2).collect();
+            out.push("UNC\\");
+            out.push(OsString::from_wide(&behind));
+        }
+        _ => return full,
+    }
+    out.into()
+}
+
+#[cfg(not(windows))]
+fn long(path: &Path) -> PathBuf {
+    path.to_owned()
+}
+
 /// Where the samples of a track in the new file come from.
 enum Samples<'a> {
     Copied(&'a Track),
@@ -86,21 +113,26 @@ struct OutTrack<'a> {
     trak: Node,
     samples: Samples<'a>,
     per_chunk: u32,
+    /// The first sample of each chunk, and its description.
+    chunks: Vec<(u32, u32)>,
 }
 
-impl OutTrack<'_> {
-    fn count(&self) -> usize {
-        match &self.samples {
-            Samples::Copied(track) => track.count() as usize,
-            Samples::Encoded(conversion) => conversion.packets as usize,
-            Samples::Titles(titles) => titles.len(),
-        }
+impl<'a> OutTrack<'a> {
+    fn new(trak: Node, samples: Samples<'a>, per_chunk: u32) -> Self {
+        let per_chunk = per_chunk.max(1);
+        let chunks = match &samples {
+            Samples::Copied(track) => track.groups(per_chunk),
+            Samples::Encoded(conversion) => build::even_chunks(conversion.packets, per_chunk),
+            Samples::Titles(titles) => build::even_chunks(titles.len() as u32, per_chunk),
+        };
+        Self { trak, samples, per_chunk, chunks }
     }
 }
 
 /// What is known about the samples once they are written.
 #[derive(Default)]
 struct Written {
+    /// Not for copied samples: their table stays as it is. (A file may claim more of them than there is memory.)
     sizes: Vec<u32>,
     chunks: Vec<u64>,
     sync: Vec<u32>,
@@ -115,13 +147,35 @@ pub fn save(
     control: &Control,
 ) -> Result<Finished> {
     book.check_unchanged()?;
-    let mut temporary = tempfile::Builder::new().prefix(UNFINISHED).suffix(".part").tempfile_in(folder)?;
+    let mut temporary =
+        tempfile::Builder::new().prefix(UNFINISHED).suffix(".part").tempfile_in(long(folder))?;
     let damaged = write(book, changes, program, temporary.as_file_mut(), control)?;
     temporary.as_file().sync_all()?;
     book.check_unchanged()?;
     let bytes = temporary.as_file().metadata()?.len();
     check(book, changes, temporary.path())?;
+    #[cfg(unix)]
+    give_rights_of(&book.path, temporary.as_file());
     Ok(Finished { file: temporary, bytes, damaged })
+}
+
+/// Temporary files are only for their owner. Whoever may read the original, a media server for example, has to be able to
+/// read the new book, too - and nobody else.
+#[cfg(unix)]
+fn give_rights_of(original: &Path, new: &File) {
+    use std::os::unix::fs::{MetadataExt, PermissionsExt, fchown};
+    let (Ok(original), Ok(now)) = (std::fs::metadata(original), new.metadata()) else { return };
+    let same_group = now.gid() == original.gid() || fchown(new, None, Some(original.gid())).is_ok();
+    let mode = rights(original.permissions().mode(), same_group);
+    // USB sticks and network drives know no such rights and may refuse; there everybody can read everything anyway.
+    let _ = new.set_permissions(std::fs::Permissions::from_mode(mode));
+}
+
+/// The owner can always read and write. If the group had to become another one, it is for the original like everybody else.
+#[cfg(any(unix, test))]
+fn rights(original: u32, same_group: bool) -> u32 {
+    let mode = original & 0o777 | 0o600;
+    if same_group { mode } else { mode & !0o070 | (mode & 0o007) << 3 }
 }
 
 fn write(book: &Book, changes: &Changes, program: &str, file: &mut File, control: &Control) -> Result<u32> {
@@ -153,15 +207,19 @@ fn write(book: &Book, changes: &Changes, program: &str, file: &mut File, control
     let mut original = BufReader::with_capacity(1 << 20, File::open(&book.path)?);
     for track in &tracks {
         let mut done = Written::default();
+        let copied = matches!(track.samples, Samples::Copied(_));
+        let mut index = 0;
         let mut put = |data: &[u8], sync: bool| -> Result<()> {
-            let index = done.sizes.len() as u32;
-            if index.is_multiple_of(track.per_chunk) {
+            if track.chunks.get(done.chunks.len()).is_some_and(|chunk| chunk.0 == index) {
                 done.chunks.push(position);
             }
             if sync {
                 done.sync.push(index);
             }
-            done.sizes.push(data.len() as u32);
+            if !copied {
+                done.sizes.push(data.len() as u32);
+            }
+            index += 1;
             position += data.len() as u64;
             Ok(out.write_all(data)?)
         };
@@ -216,12 +274,12 @@ fn free_space(out: &mut impl Write, size: u64) -> Result<()> {
 
 /// Tables with the right number of entries and nothing in them.
 fn blank(track: &OutTrack) -> Written {
-    let count = track.count();
-    let sync = match &track.samples {
-        Samples::Encoded(conversion) => vec![0; conversion.most_start_points()],
-        _ => Vec::new(),
+    let (sizes, sync) = match &track.samples {
+        Samples::Copied(_) => (0, 0),
+        Samples::Encoded(conversion) => (conversion.packets as usize, conversion.most_start_points()),
+        Samples::Titles(titles) => (titles.len(), 0),
     };
-    Written { sizes: vec![0; count], chunks: vec![0; count.div_ceil(track.per_chunk as usize)], sync }
+    Written { sizes: vec![0; sizes], chunks: vec![0; track.chunks.len()], sync: vec![0; sync] }
 }
 
 /// The new index without the tables that say where the samples are, and the tracks of the new file.
@@ -230,6 +288,10 @@ fn plan<'a>(book: &'a Book, changes: &'a Changes<'a>, program: &str) -> Result<(
     let mut tags = Tags::read(&moov)?;
     if let Some(details) = &changes.details {
         tags.set_details(details);
+        // [`check`] would find it, too, but only after the whole conversion.
+        if essentials(&tags.details()) != essentials(details) {
+            return Err(Error::Check("the details cannot be written like this".into()));
+        }
     }
     if let Some(cover) = &changes.cover {
         tags.set_cover(cover.clone());
@@ -267,7 +329,7 @@ fn plan<'a>(book: &'a Book, changes: &'a Changes<'a>, program: &str) -> Result<(
         };
         // the sound last: everything else is small and stands at the front
         let at = if is_audio { tracks.len() } else { 0 };
-        tracks.insert(at, OutTrack { trak, samples, per_chunk: per_chunk.max(1) });
+        tracks.insert(at, OutTrack::new(trak, samples, per_chunk));
     }
     if let Some(chapters) = chapters {
         set_chapters(book, &mut moov, &mut tracks, chapters::tidy(chapters, book.duration_ms));
@@ -304,7 +366,7 @@ fn set_chapters(book: &Book, moov: &mut Node, tracks: &mut Vec<OutTrack>, chapte
         let movie = book.duration_ms * u64::from(book.movie_timescale) / 1000;
         let trak = build::chapter_track(id, movie, book.duration_ms, vec![build::stts(&durations)]);
         let count = titles.len() as u32;
-        tracks.insert(0, OutTrack { trak, samples: Samples::Titles(titles), per_chunk: count });
+        tracks.insert(0, OutTrack::new(trak, Samples::Titles(titles), count));
         // the next free number stands at the end of the head
         if let Some(Body::Data(mvhd)) = moov.child_mut(b"mvhd").map(|n| &mut n.body)
             && let Some(next) = mvhd.last_chunk_mut::<4>()
@@ -348,17 +410,21 @@ fn with_tables(moov: &Node, tracks: &[OutTrack], written: &[Written], wide: bool
     for (track, written) in tracks.iter().zip(written) {
         let mut trak = track.trak.clone();
         let offsets = build::chunk_offsets(&written.chunks, wide);
-        let stsz = build::stsz(&written.sizes);
-        let stsc = build::stsc(written.sizes.len(), track.per_chunk);
         match &track.samples {
             Samples::Encoded(conversion) => {
                 describe_sound(&mut trak, &moov, conversion, written, track.per_chunk, wide)
             }
             Samples::Copied(_) | Samples::Titles(_) => {
                 if let Some(stbl) = trak.path_mut(&[b"mdia", b"minf", b"stbl"]) {
-                    stbl.remove(&[b"stco", b"co64", b"stz2"]);
-                    stbl.put(stsc);
-                    stbl.put(stsz);
+                    stbl.remove(&[b"stco", b"co64"]);
+                    let count = match &track.samples {
+                        Samples::Copied(source) => source.count(),
+                        _ => written.sizes.len() as u32,
+                    };
+                    stbl.put(build::stsc(&track.chunks, count));
+                    if let Samples::Titles(_) = &track.samples {
+                        stbl.put(build::stsz(&written.sizes));
+                    }
                     stbl.put(offsets);
                 }
             }
@@ -445,6 +511,10 @@ fn describe_sound(
     }
 }
 
+fn essentials(d: &Details) -> [&str; 4] {
+    [&d.title, &d.author, &d.narrator, &d.series].map(|s| s.trim())
+}
+
 /// Opens the new file like any other and compares.
 fn check(book: &Book, changes: &Changes, path: &Path) -> Result<()> {
     let wrong = |what: &str| Err(Error::Check(what.into()));
@@ -458,8 +528,7 @@ fn check(book: &Book, changes: &Changes, path: &Path) -> Result<()> {
         return wrong("chapters are missing");
     }
     let details = changes.details.as_ref().unwrap_or(&book.details);
-    let trimmed = |d: &Details| [&d.title, &d.author, &d.narrator, &d.series].map(|s| s.trim().to_owned());
-    if trimmed(&new.details) != trimmed(details) {
+    if essentials(&new.details) != essentials(details) {
         return wrong("the details are different");
     }
     match (&changes.sound, &new.sound, &book.sound) {
@@ -479,5 +548,20 @@ fn check(book: &Book, changes: &Changes, path: &Path) -> Result<()> {
         (None, ..) if new.audio().bytes() != book.audio().bytes() => wrong("the sound is different"),
         (Some(_), Err(_), _) => wrong("the sound cannot be read"),
         _ => Ok(()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::rights;
+
+    #[test]
+    fn another_group_gets_no_more_than_everybody() {
+        for (original, same, other) in
+            [(0o100_644, 0o644, 0o644), (0o640, 0o640, 0o600), (0o664, 0o664, 0o644), (0o604, 0o604, 0o644)]
+        {
+            assert_eq!((rights(original, true), rights(original, false)), (same, other), "{original:o}");
+        }
+        assert_eq!(rights(0o104_444, true), 0o644, "never set-user-id");
     }
 }

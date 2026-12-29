@@ -3,6 +3,7 @@
 //! This runs here and not in the interface, because that one is frozen or unloaded while nobody looks at it. Whether an
 //! update is genuine is decided by its signature (tauri.conf.json `plugins.updater.pubkey`), not by where it comes from.
 
+use std::path::Path;
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -147,6 +148,10 @@ pub fn start(app: &AppHandle) {
     if cfg!(debug_assertions) || testing || tauri::utils::platform::bundle_type().is_none() {
         return;
     }
+    if cfg!(windows) {
+        let product = app.package_info().name.clone();
+        std::thread::spawn(move || remove_old_installers(&std::env::temp_dir(), &product));
+    }
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         background::settled().await;
@@ -172,6 +177,19 @@ pub fn start(app: &AppHandle) {
             look(&app).await;
         }
     });
+}
+
+/// The updater starts an installer from the temp folder and leaves it there (`<product>-<version>-updater-<random>`).
+fn remove_old_installers(folder: &Path, product: &str) {
+    for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let rest = name.strip_prefix(product).and_then(|rest| rest.strip_prefix('-'));
+        if rest.is_some_and(|rest| rest.contains("-updater-")) && entry.file_type().is_ok_and(|t| t.is_dir())
+        {
+            // The installer that has just finished may still be there for a moment: next time, then.
+            let _ = std::fs::remove_dir_all(entry.path());
+        }
+    }
 }
 
 /// One check that nobody has asked for: it speaks up only when there is something new.
@@ -323,6 +341,24 @@ mod tests {
         // the clock was set back
         assert_eq!(daily.wait(Some(2_000_000), 1_000_000), hours(0));
         assert_eq!(UpdatePolicy { every_hours: 0, ..daily }.wait(None, 1_000_000), None);
+    }
+
+    #[test]
+    fn only_our_own_old_installers_go() {
+        let folder = tempfile::tempdir().unwrap();
+        let names = [
+            "M4B Easy Edit-1.0.1-updater-FD5OTD",
+            "M4B Easy Edit-notes",
+            "M4B Easy Edit Two-1.0.1-updater-x",
+            "other-updater-1",
+        ];
+        for name in names {
+            std::fs::create_dir(folder.path().join(name)).unwrap();
+            std::fs::write(folder.path().join(name).join("installer.exe"), "x").unwrap();
+        }
+        remove_old_installers(folder.path(), "M4B Easy Edit");
+        let left = names.map(|name| folder.path().join(name).exists());
+        assert_eq!(left, [false, true, true, true]);
     }
 
     #[test]

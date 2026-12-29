@@ -25,7 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # git-cliff needs history and tags
           persist-credentials: false
       - name: Tag must match package.json
         shell: bash
@@ -45,9 +44,7 @@ jobs:
         run: |
           mkdir release
           cp src-tauri/target/release/bundle/nsis/*-setup.exe release/
-          # Written by a person if there is such a file, otherwise a list of the changes
-          own=".github/release-notes/$GITHUB_REF_NAME.md"
-          if [ -f "$own" ]; then cp "$own" release/notes.md; else npx --yes git-cliff@2.14.2 --latest --strip all > release/notes.md; fi
+          cp ".github/release-notes/$GITHUB_REF_NAME.md" release/notes.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows

@@ -1,18 +1,19 @@
-// `pnpm release` (prompt) or `pnpm release patch|minor|major|1.4.0`:
-// bumps package.json, syncs Cargo.toml/Cargo.lock, writes CHANGELOG.md, commits, tags vX.Y.Z and
-// pushes - the tag starts .github/workflows/release.yml. Needs a clean working tree.
+// `pnpm release` (prompt) or `pnpm release patch|minor|major|1.4.0`: bumps package.json, syncs Cargo.toml/Cargo.lock,
+// commits, tags vX.Y.Z and pushes - the tag starts .github/workflows/release.yml. Needs a clean working tree.
 import { execSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'bumpp'
 
 export default defineConfig({
   files: ['package.json'],
-  commit: 'chore(release): v{version}',
+  commit: 'Version {version}',
   tag: 'v{version}',
   push: true,
-  all: true, // include Cargo.toml, Cargo.lock and CHANGELOG.md written by the hook below
+  all: true, // include Cargo.toml and Cargo.lock, written by the hook below
   execute: (operation) => {
     const version = operation.state.newVersion
+    const notes = `.github/release-notes/v${version}.md`
+    if (!existsSync(notes)) throw new Error(`Write ${notes} first: people read it in the app before they update.`)
     execSync(`node scripts/sync-cargo-version.mjs ${version}`, { stdio: 'inherit' })
-    execSync(`pnpm exec git-cliff --tag v${version} -o CHANGELOG.md`, { stdio: 'inherit' })
   },
 })

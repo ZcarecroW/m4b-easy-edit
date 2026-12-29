@@ -13,7 +13,7 @@ App for Windows and Linux (Tauri 2 + Rust, Vue 3 + Nuxt UI 4, fabula.vision stac
 - Texts in English and German, plain words first. Nothing may be cut off, light and dark are equal.
 - No copyrighted audiobooks in the repository, also not as test data: `crates/m4b/src/testing.rs` makes them.
 - At most 100 Nucleo icons in `icons/nucleo` (licence limit for public sources).
-- After changing dependencies: `pnpm licences`.
+- After changing dependencies: `pnpm notices`.
 
 ## Commands
 

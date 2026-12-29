@@ -7,5 +7,5 @@
 # Fraunhofer's source, exactly as published (vendor/README.md)
 vendor/fdk-aac/** -text linguist-vendored
 
-# written by pnpm licences
+# written by pnpm notices
 src-tauri/LICENCES.txt linguist-generated

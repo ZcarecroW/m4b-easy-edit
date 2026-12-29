@@ -38,7 +38,7 @@ jobs:
       - run: cargo install cargo-deny --locked
       - run: cargo deny --manifest-path src-tauri/Cargo.toml check advisories licenses bans sources
       - name: The licence texts that come with the program are complete
-        run: pnpm licences --check
+        run: pnpm notices --check
 
   check:
     strategy:

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Who made this, and out of what. The licence texts lie beside the program (pnpm licences).
+// Who made this, and out of what. The licence texts lie beside the program (pnpm notices).
 import { computedAsync } from '@vueuse/core'
 import { resolveResource } from '@tauri-apps/api/path'
 import { openPath, openUrl } from '@tauri-apps/plugin-opener'

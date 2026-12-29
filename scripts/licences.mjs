@@ -1,5 +1,5 @@
 // Collects the licence texts of everything that is linked or bundled into the program, for the file that is installed
-// with it (src-tauri/LICENCES.txt, opened by "About"): `pnpm licences` after dependencies have changed. MIT, BSD, Apache
+// with it (src-tauri/LICENCES.txt, opened by "About"): `pnpm notices` after dependencies have changed. MIT, BSD, Apache
 // and Fraunhofer's licence all ask for that. `--check` writes nothing and fails if the file is out of date (CI).
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -99,7 +99,7 @@ const old = existsSync(target) ? readFileSync(target, 'utf8').replaceAll('\r\n',
 console.log(`${packages.size + 1} projects, ${groups.size} licence texts, ${bare.length} without one, ${Math.round(content.length / 1024)} KB`)
 if (process.argv.includes('--check')) {
   if (old !== content) {
-    console.error('src-tauri/LICENCES.txt is out of date: run `pnpm licences` and commit it.')
+    console.error('src-tauri/LICENCES.txt is out of date: run `pnpm notices` and commit it.')
     process.exit(1)
   }
 } else if (old !== content) writeFileSync(target, content)

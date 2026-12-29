@@ -17,7 +17,7 @@
     "test:watch": "vitest",
     "test:rust": "cargo test --workspace --manifest-path src-tauri/Cargo.toml",
     "icons": "node scripts/build-icons.mjs",
-    "licences": "node scripts/licences.mjs",
+    "notices": "node scripts/licences.mjs",
     "check": "run-s lint build test test:rust",
     "tauri": "tauri",
     "build:e2e": "run-s build:e2e:app build:e2e:books",

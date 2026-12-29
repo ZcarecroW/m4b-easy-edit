@@ -1,7 +1,7 @@
 {
   "name": "m4b-easy-edit",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Edit audiobooks in M4B format: audio format, quality, details and chapters",
   "license": "MIT",
   "homepage": "https://github.com/ZcarecroW/m4b-easy-edit",

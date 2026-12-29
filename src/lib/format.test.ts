@@ -26,6 +26,9 @@ describe('format', () => {
   })
 })
 
-it('release notes read well without Markdown', () => {
-  expect(plainNotes('## New\n\n- **Faster:** see [here](https://a.b)\n- `x`\n')).toBe('New\n\n• Faster: see here\n• x')
+it('release notes read well without Markdown, in the language of the app', () => {
+  const notes = 'New.\n\n- **Faster:** see [here](https://a.b)\n- `x`\n\n<!-- de -->\n\n**Deutsch:** Neu.\n\n- Schneller\n'
+  expect(plainNotes(notes, 'en')).toBe('New.\n\n• Faster: see here\n• x')
+  expect(plainNotes(notes, 'de')).toBe('Neu.\n\n• Schneller')
+  expect(plainNotes('Only English', 'de')).toBe('Only English')
 })

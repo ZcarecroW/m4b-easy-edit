@@ -52,6 +52,7 @@ export const newJob = () => ++lastJob
 
 export const api = {
   appInfo: () => call<AppInfo>('app_info'),
+  licences: () => call<string>('licences'),
   /** Battery, energy saver, metered connection, full-screen program (useSystemState). */
   systemState: () => call<SystemState>('system_state'),
 

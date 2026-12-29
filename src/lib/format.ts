@@ -67,7 +67,16 @@ export function formatRate(hz: number, locale: string): string {
 export function bookTitle(info: BookInfo, title = info.details.title): string {
   return title.trim() || info.fileName.replace(/\.[^.]+$/, '')
 }
-/** Release notes are written for GitHub: without the Markdown they read well as plain text, too. */
-export function plainNotes(notes: string): string {
-  return notes.replace(/\*\*|`/g, '').replace(/^#+ /gm, '').replace(/^[-*] /gm, '• ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim()
+/**
+ * Release notes (.github/release-notes) are written for GitHub and hold both languages, German behind a mark. Without the
+ * Markdown they read well as plain text, too.
+ */
+export function plainNotes(notes: string, locale: string): string {
+  const [english = '', german] = notes.split('<!-- de -->')
+  return (locale === 'de' && german ? german.replace(/^\s*\*\*Deutsch:\*\*/, '') : english)
+    .replace(/\*\*|`/g, '')
+    .replace(/^#+ /gm, '')
+    .replace(/^[-*] /gm, '• ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .trim()
 }

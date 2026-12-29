@@ -86,7 +86,7 @@ for (const one of [...packages.values()].sort((a, b) => (a.name < b.name ? -1 : 
     groups.set(key, group)
   }
 }
-const line = '-'.repeat(100)
+const line = '-'.repeat(80)
 const parts = [...groups.values()].map(({ text, names }) => `${line}\n${names.join('\n')}\n${line}\n\n${text}\n`)
 const content = `M4B Easy Edit itself: MIT licence, https://github.com/ZcarecroW/m4b-easy-edit
 Symbols: Nucleo (https://nucleoapp.com), used under a licence for this program.

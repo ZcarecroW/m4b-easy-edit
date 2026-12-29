@@ -19,4 +19,4 @@ App for Windows and Linux (Tauri 2 + Rust, Vue 3 + Nuxt UI 4, fabula.vision stac
 
 `pnpm check` - everything before a commit. `pnpm test:e2e` - the real app, not as administrator. `M4B_FFMPEG=<folder>` lets `cargo test` ask FFmpeg, too.
 `cargo run --release --manifest-path src-tauri/Cargo.toml -p m4b --features testing --example make_books -- <folder>` - audiobooks for trying things out.
-Release: `pnpm release` (bump, tag, push), wait for the draft, `pnpm release:sign`, test, publish.
+Release: write `.github/release-notes/vX.Y.Z.md` (English, then German behind `<!-- de -->`; below `---` only what is about installing), `pnpm release` (bump, tag, push), wait for the draft, `pnpm release:sign`, test, publish.

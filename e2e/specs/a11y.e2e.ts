@@ -104,6 +104,11 @@ describe('accessibility', () => {
         await $$('[role="menuitem"]')[3]!.click()
         await byId('about-dialog').waitForDisplayed()
         await scan(`${mode}/${lang} about`)
+        await byId('show-licences').click()
+        await browser.waitUntil(async () => (await byId('licences').getText()).includes('Fraunhofer'))
+        await scan(`${mode}/${lang} licences`)
+        await browser.keys('Escape')
+        await byId('licences').waitForExist({ reverse: true })
         await browser.keys('Escape')
         await byId('about-dialog').waitForExist({ reverse: true })
       }

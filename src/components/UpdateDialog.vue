@@ -5,7 +5,7 @@ import { useUpdates } from '@/composables/useUpdates'
 import { plainNotes } from '@/lib/format'
 import { useBooksStore } from '@/stores/books'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { state, open, check, install } = useUpdates()
 const books = useBooksStore()
 
@@ -25,7 +25,7 @@ const title = computed(() => {
       return t('update.checking')
   }
 })
-const notes = computed(() => ('notes' in state.value ? plainNotes(state.value.notes) : ''))
+const notes = computed(() => ('notes' in state.value ? plainNotes(state.value.notes, locale.value) : ''))
 const loading = computed(() => state.value.state === 'downloading')
 </script>
 

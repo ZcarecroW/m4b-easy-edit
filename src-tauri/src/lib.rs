@@ -118,6 +118,7 @@ pub fn run() {
         .on_window_event(background::on_window_event)
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
+            commands::licences,
             commands::open_books,
             commands::books,
             commands::close_book,

@@ -28,14 +28,6 @@
           "url": "https://github.com/ZcarecroW/m4b-easy-edit*"
         }
       ]
-    },
-    {
-      "identifier": "opener:allow-open-path",
-      "allow": [
-        {
-          "path": "$RESOURCE/LICENCES.txt"
-        }
-      ]
     }
   ]
 }

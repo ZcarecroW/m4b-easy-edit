@@ -2,10 +2,10 @@ M4B Easy Edit itself: MIT licence, https://github.com/ZcarecroW/m4b-easy-edit
 Symbols: Nucleo (https://nucleoapp.com), used under a licence for this program.
 It is built on the work of these 488 projects. Their licences:
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 Fraunhofer FDK AAC 3.0.0 (audio codecs)
 complete source code: https://github.com/ZcarecroW/m4b-easy-edit/tree/main/vendor/fdk-aac
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Software License for The Fraunhofer FDK AAC Codec Library for Android
 
@@ -287,11 +287,11 @@ Am Wolfsmantel 33
 www.iis.fraunhofer.de/amm
 amm-info@iis.fraunhofer.de
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @floating-ui/core 1.8.1
 @floating-ui/dom 1.8.1
 @floating-ui/utils 0.2.13
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -314,9 +314,9 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @floating-ui/vue 2.0.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -340,9 +340,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @iconify/vue 5.0.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -366,10 +366,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @internationalized/date 3.12.4
 @internationalized/number 3.6.10
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Apache License
                            Version 2.0, January 2004
@@ -573,12 +573,12 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @intlify/core-base 11.6.0
 @intlify/message-compiler 11.6.0
 @intlify/shared 11.6.0
 vue-i18n 11.6.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -601,9 +601,9 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @nuxt/ui 4.13.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -615,10 +615,10 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @tanstack/virtual-core 3.22.2
 @tanstack/vue-virtual 3.14.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -642,7 +642,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @tauri-apps/api 2.13.0
 tauri 2.13.1
 tauri-codegen 2.8.1
@@ -659,7 +659,7 @@ tauri-plugin-window-state 2.5.1
 tauri-runtime 2.13.1
 tauri-runtime-wry 2.14.0
 tauri-utils 2.11.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -683,10 +683,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @unhead/vue 3.5.5
 unhead 3.5.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -710,11 +710,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @vue/devtools-api 8.2.1
 @vue/devtools-kit 8.2.1
 @vue/devtools-shared 8.2.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -738,13 +738,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @vue/reactivity 3.5.48
 @vue/runtime-core 3.5.48
 @vue/runtime-dom 3.5.48
 @vue/shared 3.5.48
 vue 3.5.48
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -768,12 +768,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 @vueuse/core 14.4.0
 @vueuse/core 15.1.0
 @vueuse/shared 14.4.0
 @vueuse/shared 15.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -797,7 +797,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 adler2 2.0.1
 anyhow 1.0.105
 async-channel 2.5.0
@@ -884,7 +884,7 @@ x11 2.21.0
 x11-dl 2.21.0
 zmij 1.0.23
 zvariant_utils 4.2.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -910,7 +910,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 aho-corasick 1.1.5
 byteorder 1.5.1
 byteorder-lite 0.1.0
@@ -919,7 +919,7 @@ jiff-core 1.1.1
 memchr 2.8.4
 termcolor 1.4.1
 walkdir 2.5.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -943,10 +943,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 alloc-no-stdlib 3.0.0
 brotli-decompressor 6.4.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 Dropbox, Inc.
 All rights reserved.
@@ -961,9 +961,9 @@ Redistribution and use in source and binary forms, with or without modification,
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 alsa 0.11.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -987,9 +987,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 alsa-sys 0.4.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1013,9 +1013,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 arboard 3.7.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1039,9 +1039,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 aria-hidden 1.2.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1065,9 +1065,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 arrayvec 0.7.9
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
 
@@ -1095,9 +1095,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 async-broadcast 0.7.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -1121,7 +1121,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 atk 0.19.0
 cairo-rs 0.22.11
 gdk 0.19.0
@@ -1133,7 +1133,7 @@ glib-macros 0.22.11
 gtk 0.19.0
 gtk3-macros 0.19.0
 pango 0.22.9
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The gtk-rs Project is licensed under the MIT license, see the LICENSE file or
 <http://opensource.org/licenses/MIT>.
@@ -1150,9 +1150,9 @@ executables that link to those libraries may be subject to terms of the GNU
 LGPL or other licenses. For more information check the license of each GNOME
 library.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 audio-codec-algorithms 0.8.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 BSD Zero Clause License
 
@@ -1169,10 +1169,10 @@ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 audio-codec-algorithms 0.8.1
 sync_wrapper 1.0.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Apache License
                         Version 2.0, January 2004
@@ -1351,11 +1351,11 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 END OF TERMS AND CONDITIONS
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 audioadapter 5.0.0
 audioadapter-buffers 5.2.0
 audioadapter-sample 5.2.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2026 Henrik Enquist
 
@@ -1377,9 +1377,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 base64 0.23.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -1403,9 +1403,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 birpc 2.9.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1429,10 +1429,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 bit-set 0.11.1
 bit-vec 0.10.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2023 The Rust Project Developers
 
@@ -1460,7 +1460,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 bitflags 1.3.2
 bitflags 2.13.2
 glob 0.3.4
@@ -1472,7 +1472,7 @@ regex 1.13.2
 regex-automata 0.4.19
 regex-lite 0.1.9
 regex-syntax 0.8.12
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 The Rust Project Developers
 
@@ -1500,9 +1500,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 block-buffer 0.12.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2025 The RustCrypto Project Developers
 
@@ -1530,9 +1530,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 brotli 9.1.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
 
@@ -1554,9 +1554,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 bytemuck 1.25.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1568,9 +1568,9 @@ The above copyright notice and this permission notice (including the next paragr
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 bytes 1.12.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018 Carl Lerche
 
@@ -1598,9 +1598,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 cfb 0.14.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1624,12 +1624,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 cfg-if 1.0.5
 filetime 0.2.30
 openssl-probe 0.2.2
 socket2 0.6.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 Alex Crichton
 
@@ -1657,10 +1657,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 const-oid 0.10.3
 cpufeatures 0.3.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2020-2026 The RustCrypto Project Developers
 
@@ -1688,9 +1688,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 constant_time_eq 0.6.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the
@@ -1707,9 +1707,9 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 cookie 0.18.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 Sergio Benitez
 Copyright (c) 2014 Alex Crichton
@@ -1738,10 +1738,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 cpal 0.18.2
 gethostname 1.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Apache License
                            Version 2.0, January 2004
@@ -1945,9 +1945,9 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 crc32fast 1.5.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -1971,10 +1971,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 crossbeam-channel 0.5.17
 crossbeam-utils 0.8.23
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -2004,9 +2004,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 crypto-common 0.2.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2021-2026 RustCrypto Developers
 
@@ -2034,7 +2034,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 cssparser 0.38.0
 cssparser-macros 0.7.1
 dtoa-short 0.3.5
@@ -2044,7 +2044,7 @@ symphonia-codec-alac 0.6.1
 symphonia-common 0.6.1
 symphonia-core 0.6.1
 symphonia-metadata 0.6.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Mozilla Public License Version 2.0
 ==================================
@@ -2420,11 +2420,11 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 darling 0.24.1
 darling_core 0.24.1
 darling_macro 0.24.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -2448,10 +2448,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 dbus 0.9.12
 libdbus-sys 0.2.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014-2018 David Henningsson <diwic@ubuntu.com> and other contributors
 
@@ -2473,12 +2473,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 defu 6.1.7
 ohash 2.0.12
 perfect-debounce 2.1.0
 ufo 1.6.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -2502,9 +2502,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 deranged 0.5.9
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2024 Jacob Pratt et al.
 
@@ -2526,10 +2526,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 derive_more 2.1.1
 derive_more-impl 2.1.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -2553,9 +2553,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 digest 0.11.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017-2025 RustCrypto Developers
 Copyright (c) 2017 Artyom Pavlov
@@ -2584,10 +2584,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 dirs 7.0.0
 dirs-sys 0.5.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2019 dirs-rs contributors
 
@@ -2609,9 +2609,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 dom_query 0.30.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -2641,9 +2641,9 @@ This project contains portions of code and architectural concepts originally
 derived from the "nipper" project (https://github.com/importcjj/nipper), 
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 downcast-rs 1.2.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2020 Ashish Myles and contributors
 
@@ -2671,9 +2671,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 dpi 0.1.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 rust-lang/libm as a whole is available for use under the MIT license:
 
@@ -2727,9 +2727,9 @@ and labelled as such in comments in the individual source files. All
 have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 dunce 1.0.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Creative Commons Legal Code
 
@@ -2853,9 +2853,9 @@ express Statement of Purpose.
     party to this document and has no duty or obligation with respect to
     this CC0 or use of the Work.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ebur128 0.1.11
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2011 Jan Kokemüller
 Copyright (c) 2020 Sebastian Dröge <sebastian@centricular.com>
@@ -2878,13 +2878,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 either 1.19.0
 itertools 0.10.5
 petgraph 0.8.3
 serde_with 3.25.0
 serde_with_macros 3.25.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015
 
@@ -2912,9 +2912,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 enumflags2 0.7.12
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017-2023 Maik Klein, Maja Kądziołka
 
@@ -2942,9 +2942,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 enumflags2_derive 0.7.12
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 Maik Klein
 
@@ -2972,9 +2972,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 equivalent 1.0.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016--2023
 
@@ -3002,9 +3002,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 errno 0.3.15
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 Chris Wong
 
@@ -3032,9 +3032,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 error-code 3.4.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Boost Software License - Version 1.0 - August 17th, 2003
 
@@ -3060,9 +3060,9 @@ FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 fax 0.2.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright © 2021 The pdf-rs contributers.
 
@@ -3072,13 +3072,13 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 fdeflate 0.3.7
 half 2.7.1
 ident_case 1.0.1
 image 0.25.10
 image-webp 0.2.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -3106,9 +3106,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 fern 0.7.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014-2017 David Ross
 
@@ -3118,9 +3118,9 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 field-offset 0.3.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -3144,9 +3144,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 fixedbitset 0.5.9
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015-2017
 
@@ -3174,9 +3174,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 flate2 1.1.11
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014-2026 Alex Crichton
 
@@ -3204,9 +3204,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 fnv 1.0.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 Contributors
 
@@ -3234,10 +3234,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 foldhash 0.1.5
 foldhash 0.2.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2024 Orson Peters
 
@@ -3259,9 +3259,9 @@ the following restrictions:
 
 3. This notice may not be removed or altered from any source distribution.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 form_urlencoded 1.2.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2013-2016 The rust-url developers
 
@@ -3289,7 +3289,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 futures-channel 0.3.34
 futures-core 0.3.34
 futures-executor 0.3.34
@@ -3298,7 +3298,7 @@ futures-macro 0.3.34
 futures-sink 0.3.34
 futures-task 0.3.34
 futures-util 0.3.34
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 Alex Crichton
 Copyright (c) 2017 The Tokio Authors
@@ -3327,9 +3327,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 getrandom 0.2.17
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2024 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -3358,9 +3358,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 getrandom 0.3.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2025 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -3389,9 +3389,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 getrandom 0.4.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2026 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -3420,11 +3420,11 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hashbrown 0.12.3
 hashbrown 0.15.5
 hashbrown 0.17.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 Amanieu d'Antras
 
@@ -3452,10 +3452,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 heck 0.5.0
 unicode-segmentation 1.14.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 The Rust Project Developers
 
@@ -3483,9 +3483,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hex 0.4.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2013-2014 The Rust Project Developers.
 Copyright (c) 2015-2020 The rust-hex Developers
@@ -3508,10 +3508,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hookable 5.5.3
 hookable 6.1.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -3535,11 +3535,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 html5ever 0.40.1
 markup5ever 0.40.0
 web_atoms 0.3.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 The html5ever Project Developers
 
@@ -3567,9 +3567,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 http 1.6.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 http-rs authors
 
@@ -3597,10 +3597,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 http-body 1.1.0
 http-body-util 0.1.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019-2026 Sean McArthur & Hyper Contributors
 
@@ -3628,9 +3628,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 httparse 1.10.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015-2025 Sean McArthur
 
@@ -3652,9 +3652,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hybrid-array 0.4.16
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2022-2026 The RustCrypto Project Developers
 
@@ -3682,9 +3682,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hyper 1.13.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014-2026 Sean McArthur
 
@@ -3706,11 +3706,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hyper-rustls 0.27.11
 rustls 0.23.49
 rustls-native-certs 0.8.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
 
@@ -3738,9 +3738,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 hyper-util 0.1.22
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2023-2025 Sean McArthur
 
@@ -3762,9 +3762,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ico 0.6.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -3788,7 +3788,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 icu_collections 2.4.0
 icu_locale_core 2.4.0
 icu_normalizer 2.4.0
@@ -3807,7 +3807,7 @@ zerofrom-derive 0.1.8
 zerotrie 0.2.5
 zerovec 0.11.9
 zerovec-derive 0.11.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 UNICODE LICENSE V3
 
@@ -3856,11 +3856,11 @@ SPDX-License-Identifier: Unicode-3.0
 Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 idna 1.1.0
 percent-encoding 2.3.2
 url 2.5.9
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2013-2025 The rust-url developers
 
@@ -3888,9 +3888,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 idna_adapter 1.2.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) The rust-url developers
 
@@ -3918,10 +3918,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 indexmap 1.9.3
 indexmap 2.15.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016--2017
 
@@ -3949,9 +3949,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 infer 0.22.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -3975,9 +3975,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ipnet 2.12.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright 2017 Juniper Networks, Inc.
 
@@ -3987,10 +3987,10 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 is-docker 0.2.0
 is-wsl 0.4.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4014,9 +4014,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 javascriptcore-rs 2.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -4041,11 +4041,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 javascriptcore-rs-sys 2.1.0
 soup3 0.9.0
 soup3-sys 0.9.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -4069,9 +4069,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 json-patch 5.0.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4095,9 +4095,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 jsonptr 0.8.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4121,9 +4121,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 keyboard-types 0.8.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 Pyfisch
 
@@ -4145,9 +4145,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 libappindicator 0.10.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4172,9 +4172,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 libc 0.2.192
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) The Rust Project Developers
 
@@ -4202,9 +4202,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 libloading 0.9.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright © 2015, Simonas Kazlauskas
 
@@ -4219,9 +4219,9 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF 
 NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 linux-raw-sys 0.12.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Short version for non-lawyers:
 
@@ -4253,11 +4253,11 @@ is licensed under:
 
 at your option.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 lock_api 0.4.14
 parking_lot 0.12.5
 parking_lot_core 0.9.12
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 The Rust Project Developers
 
@@ -4285,9 +4285,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 memoffset 0.9.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 Gilad Naaman
 
@@ -4309,9 +4309,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 mime 0.3.18
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 Sean McArthur
 
@@ -4333,9 +4333,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 minisign-verify 0.3.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019-2026 Frank Denis
 
@@ -4401,10 +4401,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 miniz_oxide 0.8.9
 miniz_oxide 0.9.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4431,9 +4431,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 mio 1.2.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 Carl Lerche and other MIO contributors
 
@@ -4455,10 +4455,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 moxcms 0.8.2
 pxfm 0.2.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Apache License
                            Version 2.0, January 2004
@@ -4662,10 +4662,10 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 moxcms 0.8.2
 pxfm 0.2.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) Radzivon Bartoshyk. All rights reserved.
 
@@ -4694,9 +4694,9 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 mp4ameta 0.13.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4720,10 +4720,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 muda 0.22.3
 tray-icon 0.27.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -4747,9 +4747,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 new_debug_unreachable 1.0.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 Jonathan Reem
 
@@ -4777,9 +4777,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 nix 0.31.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -4803,9 +4803,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 nom 8.0.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014-2019 Geoffroy Couprie
 
@@ -4828,9 +4828,9 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 nostics 1.4.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -4854,9 +4854,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 num-conv 0.2.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) Jacob Pratt
 
@@ -4878,9 +4878,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 num_threads 0.1.8
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2021 Jacob Pratt
 
@@ -4902,9 +4902,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 open 5.4.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 =====================
@@ -4932,9 +4932,9 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 option-ext 0.2.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Mozilla Public License Version 2.0
 ==================================
@@ -5310,9 +5310,9 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 os_info 3.15.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -5336,9 +5336,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 os_pipe 1.2.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -5360,12 +5360,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 phf 0.14.0
 phf_generator 0.14.0
 phf_macros 0.14.0
 phf_shared 0.14.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -5388,10 +5388,10 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 pinia 4.1.1
 vue-router 5.7.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -5415,9 +5415,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 plist 1.11.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 Edward Barnard
 
@@ -5439,9 +5439,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 png 0.18.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 nwin
 
@@ -5469,9 +5469,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 powerfmt 0.2.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2023 Jacob Pratt et al.
 
@@ -5493,9 +5493,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 precomputed-hash 0.1.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -5519,9 +5519,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 primal-check 0.3.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 Huon Wilson
 
@@ -5549,9 +5549,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 quick-error 2.0.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 The quick-error Developers
 
@@ -5573,10 +5573,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 quick-xml 0.41.0
 quick-xml 0.42.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -5602,9 +5602,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 raw-window-handle 0.6.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -5628,9 +5628,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 realfft 3.5.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -5654,9 +5654,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 reka-ui 2.11.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -5680,9 +5680,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 reqwest 0.13.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016-2026 Sean McArthur
 
@@ -5704,9 +5704,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rfd 0.18.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -5730,9 +5730,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ring 0.17.14
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 *ring* uses an "ISC" license, like BoringSSL used to use, for new code
 files. See LICENSE-other-bits for the text of that license.
@@ -5744,9 +5744,9 @@ license. In each case, the license info is at the top of the file.
 See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
 for the license to code that was sourced from the once_cell project.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ring 0.17.14
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Apache License
                            Version 2.0, January 2004
@@ -6020,9 +6020,9 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ring 0.17.14
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright 2015-2025 Brian Smith.
 
@@ -6038,9 +6038,9 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
 OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rubato 5.2.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2020 Henrik Enquist
 
@@ -6062,10 +6062,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rustfft 6.4.1
 strength_reduce 0.2.4
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 The RustFFT Developers
 
@@ -6087,9 +6087,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rustix 1.1.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Short version for non-lawyers:
 
@@ -6121,9 +6121,9 @@ is licensed under:
 
 at your option.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rustls-pki-types 1.16.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2023 Dirkjan Ochtman <dirkjan@ochtman.nl>
 
@@ -6151,9 +6151,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rustls-platform-verifier 0.7.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6177,9 +6177,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 rustls-webpki 0.103.17
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Except as otherwise noted, this project is licensed under the following
 (ISC-style) terms:
@@ -6201,10 +6201,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 The files under third-party/chromium are licensed as described in
 third-party/chromium/LICENSE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 same-file 1.0.6
 winapi-util 0.1.11
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -6228,10 +6228,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 schemars 0.8.22
 schemars_derive 0.8.22
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6255,9 +6255,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 scopeguard 1.2.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
 
@@ -6285,14 +6285,14 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 serde_spanned 1.1.3
 toml 1.2.3+spec-1.1.0
 toml_datetime 1.1.3+spec-1.1.0
 toml_edit 0.25.22+spec-1.1.0
 toml_parser 1.1.7+spec-1.1.0
 toml_writer 1.2.0+spec-1.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) Individual contributors
 
@@ -6314,10 +6314,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 serialize-to-javascript 0.1.2
 serialize-to-javascript-impl 0.1.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6341,9 +6341,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 sha2 0.11.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016-2026 The RustCrypto Project Developers
 Copyright (c) 2016 Artyom Pavlov
@@ -6374,9 +6374,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 signal-hook-registry 1.4.9
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 tokio-jsonrpc developers
 
@@ -6404,9 +6404,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 simd-adler32 0.3.10
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6430,9 +6430,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 slab 0.4.12
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019 Carl Lerche
 
@@ -6460,9 +6460,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 smallvec 1.16.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018 The Servo Project Developers
 
@@ -6490,9 +6490,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 stable_deref_trait 1.2.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 Robert Grosse
 
@@ -6520,9 +6520,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 string_cache 0.11.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2012-2013 Mozilla Foundation
 
@@ -6550,9 +6550,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 strsim 0.11.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -6578,9 +6578,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 subtle 2.6.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. All rights reserved.
 Copyright (c) 2016-2024 Isis Agora Lovecruft. All rights reserved.
@@ -6612,9 +6612,9 @@ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
 NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 synstructure 0.14.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright 2016 Nika Layzell
 
@@ -6624,9 +6624,9 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 sys-locale 0.3.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6650,9 +6650,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tailwind-merge 3.7.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6676,9 +6676,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tailwind-variants 3.2.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6702,9 +6702,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tailwindcss 4.3.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6728,9 +6728,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tao 0.38.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Apache License
                            Version 2.0, January 2004
@@ -6934,9 +6934,9 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tar 0.4.47
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) The tar-rs Project Contributors
 
@@ -6964,9 +6964,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tauri-plugin-single-instance 2.5.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -6990,10 +6990,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tempfile 3.27.0
 xattr 1.7.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 Steven Allen
 
@@ -7021,9 +7021,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tendril 0.5.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 Keegan McAllister
 
@@ -7051,9 +7051,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tiff 0.11.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7077,11 +7077,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 time 0.3.55
 time-core 0.1.9
 time-macros 0.2.32
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) Jacob Pratt et al.
 
@@ -7103,10 +7103,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tokio 1.55.0
 tokio-util 0.7.20
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7130,9 +7130,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tokio-macros 2.7.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7157,9 +7157,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tokio-rustls 0.26.6
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2017 quininer kel
 
@@ -7187,11 +7187,11 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tower 0.5.3
 tower-layer 0.3.3
 tower-service 0.3.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019 Tower Contributors
 
@@ -7219,9 +7219,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tower-http 0.6.11
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019-2021 Tower Contributors
 
@@ -7249,11 +7249,11 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tracing 0.1.45
 tracing-attributes 0.1.32
 tracing-core 0.1.37
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019 Tokio Contributors
 
@@ -7281,9 +7281,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 transpose 0.2.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2022 The transpose Developers
 
@@ -7311,9 +7311,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 trash 5.4.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright 2019 Artúr Barnabás Kovács
 
@@ -7332,9 +7332,9 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FO
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 tree_magic_mini 3.2.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7358,9 +7358,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 try-lock 0.2.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2023 Sean McArthur
 Copyright (c) 2016 Alex Crichton
@@ -7383,9 +7383,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 typenum 1.20.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -7409,9 +7409,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 unicode-segmentation 1.14.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Licensed under the Apache License, Version 2.0
 <LICENSE-APACHE or
@@ -7421,9 +7421,9 @@ at your option. All files in the project carrying such
 notice may not be copied, modified, or distributed except
 according to those terms.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 untrusted 0.9.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 // Copyright 2015-2016 Brian Smith.
 //
@@ -7439,9 +7439,9 @@ untrusted 0.9.0
 // ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 urlencoding 2.1.3
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 © 2016 Bertram Truong
 © 2021 Kornel Lesiński
@@ -7464,9 +7464,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 urlpattern 0.6.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7490,10 +7490,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 utf8_iter 1.1.0
 utf_types 1.0.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright Mozilla Foundation
 
@@ -7521,9 +7521,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 utf8_iter 1.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright Mozilla Foundation
 
@@ -7568,9 +7568,9 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 utf_types 1.0.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright Mozilla Foundation
 
@@ -7593,9 +7593,9 @@ limitations under the Licenses.
 Test code is dedicated to the Public Domain when so designated (see
 the individual files for PD/CC0-dedicated sections).
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 uuid 1.30.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2014 The Rust Project Developers
 Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
@@ -7624,9 +7624,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 want 0.3.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2019 Sean McArthur
 
@@ -7648,14 +7648,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 wayland-backend 0.3.17
 wayland-client 0.31.15
 wayland-protocols 0.32.13
 wayland-protocols-wlr 0.3.12
 wayland-scanner 0.31.11
 wayland-sys 0.31.11
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2015 Elinor Berger
 
@@ -7677,9 +7677,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 web-time 1.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7703,9 +7703,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 webkit2gtk 3.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
 Copyright (c) 2017-2021, The Gtk-rs Project Developers.
@@ -7728,9 +7728,9 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 webkit2gtk-sys 3.1.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
 
@@ -7751,9 +7751,9 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 weezl 0.1.12
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -7777,9 +7777,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 window-vibrancy 0.8.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7803,9 +7803,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 windowfunctions 0.1.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2025 Henrik Enquist
 
@@ -7827,7 +7827,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 windows 0.62.2
 windows-collections 0.3.2
 windows-core 0.62.2
@@ -7846,7 +7846,7 @@ windows-sys 0.101.0
 windows-sys 0.61.2
 windows-threading 0.2.1
 windows-version 0.1.7
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7870,9 +7870,9 @@ MIT License
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 wl-clipboard-rs 0.9.5
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019 Ivan Molodetskikh
 
@@ -7900,9 +7900,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 wry 0.58.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -7926,10 +7926,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 x11rb 0.13.2
 x11rb-protocol 0.13.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright 2019 x11rb Contributers
 
@@ -7957,13 +7957,13 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zbus 5.19.0
 zbus_macros 5.19.0
 zbus_names 4.3.5
 zvariant 5.15.1
 zvariant_derive 5.15.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
 
@@ -7991,9 +7991,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zcheapstr 1.4.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2026 Zeeshan Ali Khan & zcheapstr contributors
 
@@ -8021,10 +8021,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zerocopy 0.8.66
 zerocopy-derive 0.8.66
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright 2023 The Fuchsia Authors
 
@@ -8052,9 +8052,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zeroize 1.9.2
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2018-2026 The RustCrypto Project Developers
 
@@ -8082,9 +8082,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zeroize_derive 1.5.0
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 Copyright (c) 2019-2026 The RustCrypto Project Developers
 
@@ -8112,9 +8112,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zip 9.10.1
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -8138,9 +8138,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zlib-rs 0.6.10
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 (C) 2024 Trifecta Tech Foundation 
 
@@ -8162,10 +8162,10 @@ freely, subject to the following restrictions:
 
 3. This notice may not be removed or altered from any source distribution.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 zune-core 0.5.6
 zune-jpeg 0.5.19
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 MIT License
 
@@ -8189,9 +8189,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 Without a licence file of their own; the licence they name is in brackets
-----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 
 @tauri-apps/plugin-clipboard-manager 2.5.0 (MIT OR Apache-2.0)
 @tauri-apps/plugin-dialog 2.9.0 (MIT OR Apache-2.0)

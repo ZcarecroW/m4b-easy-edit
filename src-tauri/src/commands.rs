@@ -11,6 +11,7 @@ use m4b::preview;
 use m4b::sound::Format;
 use serde::{Deserialize, Serialize};
 use tauri::ipc::Channel;
+use tauri::path::BaseDirectory;
 use tauri::{AppHandle, Manager, State};
 use ts_rs::TS;
 
@@ -37,6 +38,13 @@ pub fn app_info(app: AppHandle) -> AppInfo {
         os: std::env::consts::OS.to_string(),
         arch: std::env::consts::ARCH.to_string(),
     }
+}
+
+/// The licences of everything this program is made of (`pnpm notices`).
+#[tauri::command]
+pub async fn licences(app: AppHandle) -> AppResult<String> {
+    aside(move || Ok(std::fs::read_to_string(app.path().resolve("LICENCES.txt", BaseDirectory::Resource)?)?))
+        .await
 }
 
 /// Runs on a thread for waiting work, so the window stays alive.

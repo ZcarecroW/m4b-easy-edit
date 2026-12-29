@@ -11,6 +11,7 @@ use mp4ameta::{Data, Fourcc, FreeformIdent, Img, ImgFmt, MediaType, ReadConfig, 
 use crate::error::{Error, Result};
 use crate::mp4::node::Body;
 use crate::mp4::{Node, read_layout};
+use crate::sound::guarded;
 
 /// What the app shows and changes. Empty means "not there". All other details stay as they are.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -48,22 +49,21 @@ const ABOUT_THE_SOUND: [FreeformIdentStatic; 2] = [itunes("iTunSMPB"), itunes("i
 /// The details of a book, ready to be read, changed and written back.
 pub struct Tags {
     tag: Tag,
-    mvhd: Node,
     udta: Option<Node>,
 }
 
 impl Tags {
     pub fn read(moov: &Node) -> Result<Self> {
-        let mvhd = moov.child(b"mvhd").cloned().ok_or_else(|| Error::damaged("its head is missing"))?;
+        moov.child(b"mvhd").ok_or_else(|| Error::damaged("its head is missing"))?;
         let udta = moov.child(b"udta").filter(|n| matches!(n.body, Body::Nodes(_))).map(|udta| {
             // only the details, not chapters and whatever else is in there
             Node::nodes(b"udta", udta.children().iter().filter(|n| n.kind == *b"meta").cloned().collect())
         });
         let config = ReadConfig { read_meta_items: true, read_image_data: true, ..ReadConfig::NONE };
-        let file = small_file(&mvhd, udta.as_ref());
+        let file = small_file(udta.as_ref());
         // Details that cannot be read are no reason to refuse the book: then it has none.
-        let tag = Tag::read_with(&mut Cursor::new(file), &config).unwrap_or_default();
-        Ok(Self { tag, mvhd, udta })
+        let tag = guarded(|| Tag::read_with(&mut Cursor::new(file), &config));
+        Ok(Self { tag: tag.and_then(|tag| tag.ok()).unwrap_or_default(), udta })
     }
 
     pub fn details(&self) -> Details {
@@ -189,9 +189,11 @@ impl Tags {
     pub fn write(&mut self, moov: &mut Node) -> Result<()> {
         // Players sort by it: "this is an audiobook, remember where I was".
         self.tag.set_media_type(MediaType::AudioBook);
-        let mut file = Cursor::new(small_file(&self.mvhd, self.udta.as_ref()));
+        let mut file = Cursor::new(small_file(self.udta.as_ref()));
         let config = WriteConfig { write_meta_items: true, ..WriteConfig::NONE };
-        self.tag.write_with(&mut file, &config).map_err(|e| Error::Tags(e.to_string()))?;
+        guarded(|| self.tag.write_with(&mut file, &config))
+            .ok_or_else(|| Error::Tags("the library failed".into()))?
+            .map_err(|e| Error::Tags(e.to_string()))?;
         let written = read_layout(&mut file)?.moov;
         let meta = written
             .path(&[b"udta", b"meta"])
@@ -222,9 +224,16 @@ impl RemoveAlbum for Tag {
     }
 }
 
-fn small_file(mvhd: &Node, udta: Option<&Node>) -> Vec<u8> {
+/// A file with nothing but the details, for the library. Its head is not that of the book: the library calculates with the
+/// numbers in there, whatever they are.
+fn small_file(udta: Option<&Node>) -> Vec<u8> {
+    let mut head = [0u32, 0, 1000, 0, 0x0001_0000, 0x0100_0000, 0, 0].map(u32::to_be_bytes).concat();
+    head.extend([0x0001_0000u32, 0, 0, 0, 0x0001_0000, 0, 0, 0, 0x4000_0000].map(u32::to_be_bytes).concat());
+    head.extend([0; 24]);
+    head.extend(2u32.to_be_bytes());
+    let mvhd = Node::full(b"mvhd", 0, 0, &head);
     let mut file = Node::data(b"ftyp", b"M4A \0\0\0\0M4A isom".to_vec()).to_bytes();
-    let boxes = std::iter::once(mvhd).chain(udta).cloned().collect();
+    let boxes = std::iter::once(mvhd).chain(udta.cloned()).collect();
     Node::nodes(b"moov", boxes).write(&mut file);
     Node::data(b"mdat", Vec::new()).write(&mut file);
     file

@@ -1,7 +1,8 @@
 //! Files from strangers. Whatever is wrong with one, the answer is a book or an error: no crash, no endless work, and no
 //! gigabytes of memory because a number in the file says so.
 //!
-//! `M4B_DAMAGED=100000 cargo test --release -p m4b --test damaged` looks longer.
+//! `M4B_DAMAGED=100000 cargo test --release -p m4b --test damaged` looks longer, `M4B_DAMAGED=4057..4058` at one of them and says
+//! where it crashes.
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::ops::Range;
@@ -128,12 +129,19 @@ fn damaged_files_neither_crash_nor_eat_memory() {
     let (moov, mdat) = boxes(&whole);
     assert!(!moov.is_empty() && !mdat.is_empty());
 
-    let rounds = std::env::var("M4B_DAMAGED").ok().and_then(|n| n.parse().ok()).unwrap_or(1500u64);
+    let wanted = std::env::var("M4B_DAMAGED").unwrap_or_else(|_| "1500".into());
+    let number = |text: &str| text.parse::<u64>().expect("a number");
+    let rounds = match wanted.split_once("..") {
+        Some((from, to)) => number(from)..number(to),
+        None => 0..number(&wanted),
+    };
     let path = folder.path().join("damaged.m4b");
-    std::panic::set_hook(Box::new(|_| {}));
+    if !wanted.contains("..") {
+        std::panic::set_hook(Box::new(|_| {}));
+    }
     let (mut opened, mut slowest, mut hungriest) = (0, (Duration::ZERO, 0), (0, 0));
     let mut crashed = Vec::new();
-    for round in 0..rounds {
+    for round in rounds {
         let mut file = whole.clone();
         damage(&mut file, &moov, &mdat, &mut Dice(round.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1));
         std::fs::write(&path, &file).unwrap();
@@ -148,7 +156,7 @@ fn damaged_files_neither_crash_nor_eat_memory() {
     }
     let _ = std::panic::take_hook();
     println!(
-        "{rounds} damaged files, {opened} could be opened anyway; slowest {slowest:?}, most memory {hungriest:?}"
+        "{wanted} damaged files, {opened} could be opened anyway; slowest {slowest:?}, most memory {hungriest:?}"
     );
     assert_eq!(crashed, [0u64; 0], "these rounds crashed");
     assert!(slowest.0 < Duration::from_secs(5), "{slowest:?}");

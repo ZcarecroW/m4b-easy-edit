@@ -149,8 +149,8 @@ impl Decoder {
 /// A few damaged packets become silence. More than one in twenty is not a scratch any more: then the job ends.
 const MOST_DAMAGED: u64 = 20;
 
-/// Damaged data can make a decoder panic. Then this packet is lost, not the program.
-fn guarded<T>(work: impl FnOnce() -> T) -> Option<T> {
+/// Damaged data can make a foreign library panic. Then this packet (or these details) are lost, not the program.
+pub(crate) fn guarded<T>(work: impl FnOnce() -> T) -> Option<T> {
     catch_unwind(AssertUnwindSafe(work)).ok()
 }
 
